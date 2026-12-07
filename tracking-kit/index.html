@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NFD63BGW');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CleanTrack — GA4, GTM &amp; Meta Pixel Deduplication Kit | Triple S</title>
+<meta name="description" content="Free Pixel &amp; GA4 audit script plus a production-ready GTM container, UUIDv4 event_id deduplication helper, and mobile MMP/SKAN spec. $79 Solo / $149 Agency.">
+<link rel="canonical" href="https://triples.agency/tracking-kit/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:title" content="CleanTrack — GA4, GTM &amp; Meta Pixel Deduplication Kit | Triple S">
+<meta property="og:description" content="Stop corrupting ad bidding with duplicate page_views and missing Meta event_id deduplication. Free audit tool + production GTM kit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://triples.agency/tracking-kit/">
+<meta property="og:image" content="https://triples.agency/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Triple S">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CleanTrack — GA4, GTM &amp; Meta Pixel Deduplication Kit | Triple S">
+<meta name="twitter:description" content="Free Pixel &amp; GA4 audit script plus a production-ready GTM container and event_id deduplication helper.">
+<meta name="twitter:image" content="https://triples.agency/assets/og-image.jpg">
+<meta name="theme-color" content="#F6FAF7">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=11">
+<style>
+  html, body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  .tk-tool {
+    margin-top: 28px;
+    background: #ffffff;
+    border: 1px solid #d7e3da;
+    border-radius: 16px;
+    padding: 20px;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(15, 31, 23, 0.05);
+  }
+  .tk-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e4ece6;
+    padding-bottom: 14px;
+  }
+  .tk-tab {
+    appearance: none;
+    background: #f2f7f3;
+    color: #1f3327;
+    border: 1px solid #d7e3da;
+    border-radius: 999px;
+    padding: 9px 16px;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .tk-tab[aria-selected="true"] {
+    background: #14532d;
+    color: #ffffff;
+    border-color: #14532d;
+  }
+  .tk-panel[hidden] {
+    display: none;
+  }
+  .tk-code {
+    background: #0f1713;
+    color: #e2efe7;
+    border-radius: 10px;
+    padding: 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    margin: 12px 0 16px;
+  }
+  .tk-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .tk-status {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #15803d;
+  }
+  .tk-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 12px 0 16px;
+  }
+  .tk-field label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #1f3327;
+    margin-bottom: 6px;
+  }
+  .tk-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd9cf;
+    font: inherit;
+    font-size: 0.95rem;
+    background: #f9fcfa;
+    color: #0f1f17;
+  }
+  .tk-error {
+    color: #b91c1c;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 6px;
+  }
+  .tk-pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+  }
+  .tk-price-card {
+    background: #ffffff;
+    border: 1px solid #d7e3da;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tk-price-card--featured {
+    border-color: #14532d;
+    box-shadow: 0 14px 32px rgba(20, 83, 45, 0.1);
+  }
+  .tk-price {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: #0f1f17;
+    margin: 10px 0 6px;
+  }
+  .tk-list {
+    margin: 14px 0 22px;
+    padding-left: 18px;
+    color: #2c4033;
+    line-height: 1.6;
+  }
+  .tk-bookmarklet {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px dashed #14532d;
+    background: #f0fdf4;
+    color: #14532d;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+  .cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .site-nav,
+    main,
+    footer,
+    .section {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .wrap {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding-left: 16px;
+      padding-right: 16px;
+      box-sizing: border-box;
+    }
+    .utility-inner,
+    .nav-inner,
+    .nav-links {
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      max-width: 100%;
+    }
+    .brand {
+      min-width: 0;
+    }
+    .btn-nav {
+      flex-shrink: 0;
+      padding: 0 12px;
+    }
+    h1 {
+      font-size: clamp(1.85rem, 8vw, 2.4rem);
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+    .section-intro {
+      max-width: 100%;
+    }
+    .cta-buttons .btn,
+    .tk-actions .btn,
+    .tk-actions .tk-bookmarklet {
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+      box-sizing: border-box;
+      white-space: normal;
+    }
+    .tk-tab {
+      max-width: 100%;
+      text-align: left;
+      white-space: normal;
+    }
+    .tk-pricing-grid,
+    .tk-form-grid {
+      grid-template-columns: 1fr;
+    }
+    .tk-tool, .tk-price-card {
+      padding: 16px;
+    }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "@id": "https://triples.agency/tracking-kit/#product",
+      "name": "CleanTrack — GA4, GTM & Meta Pixel Attribution Kit",
+      "description": "Production-ready GTM Web Container, UUIDv4 event_id deduplication helper, live browser audit script, and single-SDK mobile MMP + SKAN 4.0 engineering spec.",
+      "brand": {
+        "@type": "Brand",
+        "name": "Triple S"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Solo License",
+          "price": "79",
+          "priceCurrency": "USD",
+          "url": "https://triples.agency/tracking-kit/#checkout-solo"
+        },
+        {
+          "@type": "Offer",
+          "name": "Agency Unlimited License",
+          "price": "149",
+          "priceCurrency": "USD",
+          "url": "https://triples.agency/tracking-kit/#checkout-agency"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://triples.agency/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CleanTrack Attribution Kit",
+          "item": "https://triples.agency/tracking-kit/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://triples.agency/tracking-kit/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does this work with React, Next.js, Vue, and standard HTML sites?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The GTM container disables automatic page_view firing on GA4 Config and uses a dedicated CE - clean_page_view trigger paired with the CleanTrack JS path deduplication guard."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Meta Pixel + Conversions API deduplication work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every conversion event generates or passes a single UUIDv4 event_id across both dataLayer and fbq('track', ..., { eventID }), allowing Meta Events Manager to deduplicate browser and server events."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Solo ($79) and Agency ($149)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both tiers include the complete kit (GTM JSON, JS helper, browser auditor, mobile MMP/SKAN spec, and QA checklist). Solo covers 1 owned brand/domain; Agency grants unlimited client deployments plus white-label handoff rights."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NFD63BGW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  <div class="utility-bar">
+    <div class="wrap utility-inner">
+      <a class="utility-left" href="#free-tool">Free Pixel &amp; GA4 Audit Tool <strong>&rarr;</strong></a>
+      <div class="utility-right"><a href="https://calendly.com/triples-agency/30min" target="_blank" rel="noreferrer">Book a 30-min call</a></div>
+    </div>
+  </div>
+
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/" aria-label="Triple S home">
+        <div class="brand-mark" aria-hidden="true">S&#179;</div>
+        <div class="brand-copy">
+          <strong>Triple S</strong>
+          <span>Performance Marketing That Drives Profit</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#results">Results</a>
+        <div class="nav-drop">
+          <a class="nav-drop-link" href="/#services">Services</a>
+          <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="nav-services"><span class="sr-only">Show services</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+          <div class="nav-drop-panel" id="nav-services">
+            <a href="/google-ads-management/">Google Ads management</a>
+            <a href="/meta-ads-agency/">Meta Ads management</a>
+            <a href="/medspa-ads/">Ads for medspas</a>
+            <a href="/ads-audit/">48-hour ads audit</a>
+            <a href="/tracking-kit/" aria-current="page">CleanTrack attribution kit</a>
+          </div>
+        </div>
+        <a href="/#process">Process</a>
+        <a href="/#about">About</a>
+        <a href="/for-agencies/">For agencies</a>
+      </nav>
+      <a class="btn btn-green btn-nav" href="#pricing">Get the Kit ($79)</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="section">
+      <div class="wrap">
+        <div class="eyebrow reveal">Digital Kit &middot; GTM + JS + Mobile Spec</div>
+        <h1 class="reveal">Stop burning ad spend on broken GA4 &amp; Meta Pixel tracking.</h1>
+        <p class="section-intro reveal">Duplicate <code>page_view</code> events, double-loaded GTM snippets, and missing <code>event_id</code> deduplication quietly corrupt Meta and Google bidding. CleanTrack gives you our production-tested GTM container, UUIDv4 deduplication helper, browser auditor, and mobile MMP/SKAN engineering spec &mdash; ready to import in 15 minutes.</p>
+        <p class="cta-buttons reveal">
+          <a class="btn btn-green" href="#pricing">Get CleanTrack Kit &mdash; $79</a>
+          <a class="btn btn-outline-light" href="#free-tool" style="color:#14532d;border-color:#14532d;">Run the free audit script first</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="free-tool" class="section section--tint">
+      <div class="wrap">
+        <div class="section-head"><h2>Free browser tools &mdash; test your site in 10 seconds.</h2></div>
+        <p class="section-intro">No signup required. Check if your live site is double-firing events, or generate a standalone GA4 + Meta Pixel <code>event_id</code> deduplication snippet right here.</p>
+
+        <div class="tk-tool">
+          <div class="tk-tabs" role="tablist" aria-label="CleanTrack Free Tools">
+            <button class="tk-tab" type="button" role="tab" id="tab-audit" aria-selected="true" aria-controls="panel-audit">1. Free Pixel &amp; GA4 Audit Script</button>
+            <button class="tk-tab" type="button" role="tab" id="tab-gen" aria-selected="false" aria-controls="panel-gen">2. Live Dedup Snippet Generator</button>
+          </div>
+
+          <div class="tk-panel" id="panel-audit" role="tabpanel" aria-labelledby="tab-audit">
+            <p><strong>How to run it:</strong> Open Chrome DevTools (<code>Cmd+Option+J</code> on Mac, <code>Ctrl+Shift+J</code> on Windows), paste this script into the Console, and press Enter &mdash; or drag the bookmarklet button to your bookmarks bar.</p>
+            <pre class="tk-code" id="audit-script-code">(()=&gt;{const d=window.dataLayer||[],c={sign_up:1,lead:1,generate_lead:1,purchase:1,CompleteRegistration:1,Lead:1,Purchase:1};const issues=[];if(!d.length&amp;&amp;!window.google_tag_manager&amp;&amp;typeof window.fbq!=='function'){issues.push('No tracking (GTM, dataLayer, or Meta Pixel) detected');}let g=0,lastPv=null,dups=[],m=[];d.forEach(x=&gt;{if(!x)return;if(Array.isArray(x)&amp;&amp;x[0]==='event'){const p=x[2]||{};if(x[1]==='page_view'){const k=p.page_path||location.pathname;if(lastPv===k)dups.push(k);lastPv=k;}else if(c[x[1]]&amp;&amp;!p.event_id&amp;&amp;!p.eventID)m.push(x[1]+' (gtag)');return;}if(typeof x!=='object')return;if(x.event==='gtm.js')g++;if(x.event==='page_view'||x.event==='clean_page_view'){const k=x.page_path||x['gtm.newUrl']||location.pathname;if(lastPv===k)dups.push(k);lastPv=k;}if(c[x.event]&amp;&amp;!x.event_id&amp;&amp;!x.eventID)m.push(x.event);});if(g&gt;1)issues.push('Multiple gtm.js loads ('+g+'x)');if(dups.length)issues.push('Consecutive duplicate page_view on: '+dups.join(', '));if(m.length)issues.push('Missing event_id on: '+m.join(', '));alert(issues.length?'CleanTrack Audit — ISSUES FOUND:\n- '+issues.join('\n- '):'CleanTrack Audit — PASS (0 leaks across '+d.length+' dataLayer events)');})();</pre>
+            <div class="tk-actions">
+              <button class="btn btn-green" type="button" id="copy-audit-btn">Copy Console Audit Script</button>
+              <a class="tk-bookmarklet" id="bookmarklet-link" href="#">CleanTrack Audit (Drag to Bookmarks)</a>
+              <span class="tk-status" id="audit-copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="tk-panel" id="panel-gen" role="tabpanel" aria-labelledby="tab-gen" hidden>
+            <p>Enter your GA4 Measurement ID and Meta Pixel ID to generate a standalone copy-paste snippet with UUIDv4 <code>event_id</code> deduplication.</p>
+            <div class="tk-form-grid">
+              <div class="tk-field">
+                <label for="gen-ga4">GA4 Measurement ID</label>
+                <input id="gen-ga4" type="text" value="G-XXXXXXXXXX" placeholder="G-ABC1234567" autocomplete="off">
+              </div>
+              <div class="tk-field">
+                <label for="gen-pixel">Meta Pixel ID</label>
+                <input id="gen-pixel" type="text" value="123456789012345" placeholder="123456789012345" autocomplete="off">
+              </div>
+            </div>
+            <div class="tk-error" id="gen-error" hidden></div>
+            <pre class="tk-code" id="gen-output"></pre>
+            <div class="tk-actions">
+              <button class="btn btn-green" type="button" id="copy-gen-btn">Copy Generated Snippet</button>
+              <span class="tk-status" id="gen-copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal"><h2>What&rsquo;s inside the CleanTrack Kit.</h2></div>
+        <div class="tier-grid reveal">
+          <article class="tier">
+            <span class="tier-band">01</span>
+            <h3>Importable GTM Web Container</h3>
+            <p>Valid <code>exportFormatVersion: 2</code> JSON. Disables duplicate auto <code>page_view</code>s, wires <code>CE - clean_page_view</code> for SPAs, sets consent tags, and passes per-event UUIDv4 <code>event_id</code> to GA4 and Meta Pixel.</p>
+          </article>
+          <article class="tier">
+            <span class="tier-band">02</span>
+            <h3>DataLayer Dedup JS Helper</h3>
+            <p>Zero-dependency <code>CleanTrack</code> script with <code>crypto.randomUUID()</code>, <code>localStorage</code> + in-memory session repeat-fire guards, and SPA route deduplication.</p>
+          </article>
+          <article class="tier">
+            <span class="tier-band">03</span>
+            <h3>Live Browser Audit Overlay</h3>
+            <p>Full console/bookmarklet script that scores any site 0&ndash;100 and flags missing tracking, duplicate <code>gtm.js</code> loads, consecutive duplicate <code>page_view</code>s, and missing CAPI <code>event_id</code> keys.</p>
+          </article>
+          <article class="tier">
+            <span class="tier-band">04</span>
+            <h3>Mobile MMP + SKAN 4.0 Spec</h3>
+            <p>Copy-paste engineering handoff template for single-SDK mobile attribution (Singular/AppsFlyer &rarr; Meta/Google/TikTok postbacks), GAID/IDFA QA, and SKAN conversion mapping.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section section--tint">
+      <div class="wrap">
+        <div class="section-head reveal"><h2>Simple one-time pricing. No subscriptions.</h2></div>
+        <p class="section-intro reveal">Built by the Triple S team (Founded by Aviel Bolatkhan) from real production attribution rebuilds. Both tiers include the full kit; choose Solo or Agency by deployment license.</p>
+
+        <div class="tk-pricing-grid reveal">
+          <article class="tk-price-card" id="checkout-solo">
+            <div>
+              <span class="tier-band">Solo License</span>
+              <div class="tk-price">$79</div>
+              <p>Complete kit for 1 owned brand or domain.</p>
+              <ul class="tk-list">
+                <li>Production GTM Container JSON (GA4 + Meta Dedup)</li>
+                <li><code>CleanTrack</code> JS DataLayer Helper</li>
+                <li>Live Browser Audit Overlay Script</li>
+                <li>Single-SDK Mobile MMP + SKAN 4.0 Engineering Spec</li>
+                <li>15-Minute QA &amp; Events Manager Checklist</li>
+              </ul>
+            </div>
+            <a class="btn btn-green" href="mailto:hello@triples.agency?subject=CleanTrack%20Solo%20Kit%20($79)">Get Solo Kit &mdash; $79</a>
+          </article>
+
+          <article class="tk-price-card tk-price-card--featured" id="checkout-agency">
+            <div>
+              <span class="tier-band">Agency Unlimited</span>
+              <div class="tk-price">$149</div>
+              <p>Complete kit licensed for unlimited client deployments.</p>
+              <ul class="tk-list">
+                <li>Everything in Solo, for <strong>unlimited client sites</strong></li>
+                <li>White-label QA handoff rights for client teams</li>
+                <li>All future v1.x container updates included</li>
+              </ul>
+            </div>
+            <a class="btn btn-green" href="mailto:hello@triples.agency?subject=CleanTrack%20Agency%20Kit%20($149)">Get Agency Kit &mdash; $149</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal"><h2>Questions before you buy.</h2></div>
+        <div class="faq-list reveal">
+          <details>
+            <summary>Does this work with React, Next.js, Vue, and standard HTML sites?</summary>
+            <p>Yes. The GTM container disables automatic <code>page_view</code> firing on GA4 Config and uses a dedicated <code>CE - clean_page_view</code> trigger paired with the <code>CleanTrack</code> JS path deduplication guard.</p>
+          </details>
+          <details>
+            <summary>How does Meta Pixel + Conversions API deduplication work?</summary>
+            <p>Every conversion event generates or passes a single UUIDv4 <code>event_id</code> across both <code>dataLayer</code> and <code>fbq('track', ..., { eventID })</code>, allowing Meta Events Manager to deduplicate browser and server events cleanly.</p>
+          </details>
+          <details>
+            <summary>What if we want Triple S to install and audit it for us?</summary>
+            <p>Book our <a href="/ads-audit/">48-Hour Ads &amp; Tracking Audit ($200)</a> or reach out at <a href="mailto:hello@triples.agency">hello@triples.agency</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <div class="footer-brand"><span>S</span>&#179;</div>
+        <div class="footer-note">Triple S &middot; Founded 2022 &middot; Founded by Aviel Bolatkhan.</div>
+        <p class="footer-op">Operated by Bolatkhan LLC, Almaty, Kazakhstan &middot; Working US &amp; EU hours<br><a href="mailto:hello@triples.agency">hello@triples.agency</a> &middot; <a href="https://www.linkedin.com/company/triple-s-agency" target="_blank" rel="noreferrer">LinkedIn</a></p>
+      </div>
+      <div class="footer-mini" aria-label="Mini stats">
+        <div class="footer-stat"><span class="value">65&ndash;78%</span><span class="label">lower CPL, one DTC account, 8 months</span></div>
+        <div class="footer-stat"><span class="value">90%</span><span class="label">largest CPL cut, EV case</span></div>
+        <div class="footer-stat"><span class="value">4 regions</span><span class="label">US, EU, Asia, Gulf</span></div>
+      </div>
+      <div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/ads-audit/">Ads audit</a>
+          <a href="/case-studies/">Case studies</a>
+          <a href="/privacy.html">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // Reveal observer
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targets = document.querySelectorAll('.reveal');
+      if (targets.length) {
+        if (reduced || !('IntersectionObserver' in window)) {
+          targets.forEach((n) => n.classList.add('is-visible'));
+        } else {
+          const obs = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+            });
+          }, { threshold: 0.05 });
+          targets.forEach((n) => obs.observe(n));
+        }
+      }
+
+      // Tabs
+      const tabs = document.querySelectorAll('.tk-tab');
+      const panels = document.querySelectorAll('.tk-panel');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          panels.forEach((p) => {
+            p.hidden = p.id !== tab.getAttribute('aria-controls');
+          });
+        });
+      });
+
+      // Bookmarklet link & copy helper
+      const auditCodeEl = document.getElementById('audit-script-code');
+      const auditText = auditCodeEl.textContent.trim();
+      const bmLink = document.getElementById('bookmarklet-link');
+      bmLink.href = 'javascript:' + encodeURIComponent(auditText);
+
+      function copyWithFeedback(text, statusEl) {
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            statusEl.textContent = 'Copied to clipboard.';
+            setTimeout(() => { statusEl.textContent = ''; }, 2500);
+          }).catch(() => {
+            statusEl.textContent = 'Clipboard blocked — select and copy manually.';
+          });
+        } else {
+          statusEl.textContent = 'Select and copy the snippet manually.';
+        }
+      }
+
+      document.getElementById('copy-audit-btn').addEventListener('click', () => {
+        copyWithFeedback(auditText, document.getElementById('audit-copy-status'));
+      });
+
+      // Live Dedup Snippet Generator (standalone gtag + fbq output)
+      const ga4Input = document.getElementById('gen-ga4');
+      const pixelInput = document.getElementById('gen-pixel');
+      const genOut = document.getElementById('gen-output');
+      const genErr = document.getElementById('gen-error');
+      const copyGenBtn = document.getElementById('copy-gen-btn');
+
+      function updateSnippet() {
+        const ga4 = ga4Input.value.trim();
+        const pixel = pixelInput.value.trim();
+        const ga4Ok = /^G-[A-Z0-9]{6,14}$/i.test(ga4) || ga4 === 'G-XXXXXXXXXX';
+        const pixelOk = /^\d{10,20}$/.test(pixel);
+
+        if (!ga4Ok || !pixelOk) {
+          genErr.hidden = false;
+          genErr.textContent = !ga4Ok
+            ? 'Enter a valid GA4 Measurement ID (format: G-XXXXXXXXXX).'
+            : 'Enter a valid numeric Meta Pixel ID (10–20 digits).';
+          genOut.textContent = '';
+          copyGenBtn.disabled = true;
+          return;
+        }
+
+        genErr.hidden = true;
+        copyGenBtn.disabled = false;
+        genOut.textContent =
+`<!-- Standalone GA4 + Meta Pixel Deduplication Snippet -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '${ga4}', { send_page_view: false });
+  if (typeof fbq === 'function') { fbq('init', '${pixel}'); }
+
+  function trackDedupPurchase(transactionId, value, currency) {
+    var eventId = (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : String(Date.now()) + '-' + Math.random().toString(16).slice(2);
+    gtag('event', 'purchase', {
+      transaction_id: transactionId,
+      value: value,
+      currency: currency || 'USD',
+      event_id: eventId
+    });
+    if (typeof fbq === 'function') {
+      fbq('track', 'Purchase', {
+        value: value,
+        currency: currency || 'USD',
+        order_id: transactionId
+      }, { eventID: eventId });
+    }
+  }
+<\/script>`;
+      }
+
+      ga4Input.addEventListener('input', updateSnippet);
+      pixelInput.addEventListener('input', updateSnippet);
+      updateSnippet();
+
+      copyGenBtn.addEventListener('click', () => {
+        copyWithFeedback(genOut.textContent, document.getElementById('gen-copy-status'));
+      });
+    })();
+  </script>
+  <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+  <script src="/assets/nav.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NFD63BGW');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GA4 Event &amp; GTM Regex Recipe Library (50 Tested Patterns) | Triple S</title>
+<meta name="description" content="50 copy-paste, unit-tested Google Tag Manager regex triggers, GA4 event schemas, PII guards, and Meta CAPI validation patterns built by Triple S.">
+<link rel="canonical" href="https://triples.agency/gtm-regex/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:title" content="GA4 Event &amp; GTM Regex Recipe Library (50 Tested Patterns) | Triple S">
+<meta property="og:description" content="Search 50 unit-tested GTM regex patterns and GA4 event recipes with live browser testing and step-by-step setup guides.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://triples.agency/gtm-regex/">
+<meta property="og:site_name" content="Triple S">
+<meta property="og:image" content="https://triples.agency/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://triples.agency/assets/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#F6FAF7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "GA4 Event & GTM Regex Recipe Library (50 Tested Patterns) | Triple S",
+  "url": "https://triples.agency/gtm-regex/",
+  "description": "50 copy-paste, unit-tested Google Tag Manager regex patterns and GA4 event recipes for paid media buyers and analytics engineers.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Triple S",
+    "url": "https://triples.agency/"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 50,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Match Thank-You & Order Confirmation Pages",
+        "url": "https://triples.agency/gtm-regex/recipes/thank-you-confirmation-pages/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Match Multi-Step Checkout Funnel URLs",
+        "url": "https://triples.agency/gtm-regex/recipes/checkout-funnel-steps/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Match Blog, Guide & Resource Articles (Exclude Index)",
+        "url": "https://triples.agency/gtm-regex/recipes/blog-and-article-paths/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Match Localized Language/Region Subdirectories",
+        "url": "https://triples.agency/gtm-regex/recipes/localized-subdirectory-urls/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Match High-Intent Pricing & Plans Pages",
+        "url": "https://triples.agency/gtm-regex/recipes/pricing-and-plans-pages/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "Match Ecommerce Product Detail Pages (PDP)",
+        "url": "https://triples.agency/gtm-regex/recipes/product-detail-pages/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "Match Cart, Bag & Basket URLs",
+        "url": "https://triples.agency/gtm-regex/recipes/cart-and-basket-pages/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "Match Staging, Dev & Preview Hostnames (Trigger Exception)",
+        "url": "https://triples.agency/gtm-regex/recipes/exclude-staging-and-preview-hosts/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "name": "Detect Paid Ad Click IDs in Query String (gclid, fbclid, ttclid, msclkid)",
+        "url": "https://triples.agency/gtm-regex/recipes/paid-click-id-query-params/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 10,
+        "name": "Match Case Study & Proof Pages",
+        "url": "https://triples.agency/gtm-regex/recipes/case-study-and-portfolio-pages/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 11,
+        "name": "Track Document, Archive & Media File Downloads",
+        "url": "https://triples.agency/gtm-regex/recipes/file-download-extensions/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 12,
+        "name": "Track Email (mailto:) & Phone (tel:) Clicks",
+        "url": "https://triples.agency/gtm-regex/recipes/mailto-and-tel-lead-links/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 13,
+        "name": "Track Outbound Social Profile Clicks",
+        "url": "https://triples.agency/gtm-regex/recipes/social-profile-outbound-clicks/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 14,
+        "name": "Track Calendly, Cal.com & HubSpot Meeting Links",
+        "url": "https://triples.agency/gtm-regex/recipes/booking-and-calendar-links/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 15,
+        "name": "Match High-Intent CTA Button Click Text",
+        "url": "https://triples.agency/gtm-regex/recipes/high-intent-cta-button-text/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 16,
+        "name": "Track WhatsApp & Telegram Chat Lead Clicks",
+        "url": "https://triples.agency/gtm-regex/recipes/whatsapp-and-messenger-clicks/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 17,
+        "name": "Match Same-Page Anchor Jump Links (#section)",
+        "url": "https://triples.agency/gtm-regex/recipes/anchor-jump-link-clicks/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 18,
+        "name": "Match YouTube & Vimeo Video Embed URLs",
+        "url": "https://triples.agency/gtm-regex/recipes/youtube-vimeo-embed-urls/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 19,
+        "name": "Match Monthly / Annual Pricing Toggle Clicks",
+        "url": "https://triples.agency/gtm-regex/recipes/pricing-billing-toggle-clicks/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 20,
+        "name": "Match Lead, Contact & Demo Form IDs",
+        "url": "https://triples.agency/gtm-regex/recipes/lead-and-contact-form-ids/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 21,
+        "name": "Match Newsletter & Subscribe Form IDs/Classes",
+        "url": "https://triples.agency/gtm-regex/recipes/newsletter-signup-forms/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 22,
+        "name": "Identify Free Webmail vs. Work Email Domains",
+        "url": "https://triples.agency/gtm-regex/recipes/free-webmail-domain-detector/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 23,
+        "name": "Validate E.164 International Phone Numbers (Enhanced Conversions)",
+        "url": "https://triples.agency/gtm-regex/recipes/e164-phone-number-validation/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 24,
+        "name": "Match Multi-Step Form Final Completion Event",
+        "url": "https://triples.agency/gtm-regex/recipes/multistep-form-final-step/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 25,
+        "name": "Match Demo, Audit & Quote Request Landing Pages",
+        "url": "https://triples.agency/gtm-regex/recipes/quote-and-demo-request-paths/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 26,
+        "name": "Exclude Careers & Job Application Pages (Trigger Exception)",
+        "url": "https://triples.agency/gtm-regex/recipes/exclude-careers-and-job-forms/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 27,
+        "name": "Match Third-Party Embedded Form & Scheduler Events",
+        "url": "https://triples.agency/gtm-regex/recipes/hubspot-typeform-calendly-events/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 28,
+        "name": "Match All GA4 Standard Ecommerce Funnel Events",
+        "url": "https://triples.agency/gtm-regex/recipes/ga4-standard-ecommerce-events/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 29,
+        "name": "Validate Non-Empty Order / Transaction ID Format",
+        "url": "https://triples.agency/gtm-regex/recipes/purchase-transaction-id-format/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 30,
+        "name": "Validate ISO-4217 3-Letter Currency Codes",
+        "url": "https://triples.agency/gtm-regex/recipes/iso-4217-currency-code/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 31,
+        "name": "Match Product SKU / Item ID Prefixes by Category",
+        "url": "https://triples.agency/gtm-regex/recipes/sku-item-id-prefix-matcher/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 32,
+        "name": "Validate Promo / Coupon Code Syntax",
+        "url": "https://triples.agency/gtm-regex/recipes/coupon-promo-code-format/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 33,
+        "name": "Match Subscription & Recurring Plan Checkout Paths",
+        "url": "https://triples.agency/gtm-regex/recipes/subscription-vs-onetime-slug/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 34,
+        "name": "Match SaaS Signup, Trial Start & Activation Events",
+        "url": "https://triples.agency/gtm-regex/recipes/saas-signup-and-trial-events/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 35,
+        "name": "Match Cancellation & Refund Pages (Exclude from Conversion Tags)",
+        "url": "https://triples.agency/gtm-regex/recipes/exclude-refund-and-cancel-paths/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 36,
+        "name": "Match Deduplicated SPA clean_page_view Custom Events",
+        "url": "https://triples.agency/gtm-regex/recipes/clean-spa-page-view-event/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 37,
+        "name": "Detect PII Email Leaks in URLs (Plain or URL-Encoded)",
+        "url": "https://triples.agency/gtm-regex/recipes/pii-email-in-url-detector/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 38,
+        "name": "Detect PII Phone Number Leaks in Query Strings",
+        "url": "https://triples.agency/gtm-regex/recipes/pii-phone-in-url-detector/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 39,
+        "name": "Match Payment Gateway Domains for GA4 Referral Exclusion",
+        "url": "https://triples.agency/gtm-regex/recipes/payment-gateway-referral-exclusions/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 40,
+        "name": "Match Common Headless Bots, Scrapers & Uptime Monitors",
+        "url": "https://triples.agency/gtm-regex/recipes/bot-and-crawler-user-agent-filter/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 41,
+        "name": "Detect Meta, TikTok & LinkedIn In-App Browsers",
+        "url": "https://triples.agency/gtm-regex/recipes/in-app-browser-user-agent-detector/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 42,
+        "name": "Detect Uppercase Characters in Page Path (URL Fragmentation Audit)",
+        "url": "https://triples.agency/gtm-regex/recipes/uppercase-or-trailing-slash-path-audit/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 43,
+        "name": "Match Private RFC-1918 Internal IPv4 Addresses (sGTM)",
+        "url": "https://triples.agency/gtm-regex/recipes/internal-ipv4-cidr-regex/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 44,
+        "name": "Validate UUIDv4 event_id for Meta Pixel + CAPI Deduplication",
+        "url": "https://triples.agency/gtm-regex/recipes/uuidv4-event-id-validation/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 45,
+        "name": "Validate Meta _fbc Click ID Cookie Format (EMQ Boost)",
+        "url": "https://triples.agency/gtm-regex/recipes/meta-fbc-click-id-cookie-format/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 46,
+        "name": "Validate Meta _fbp Browser ID Cookie Format",
+        "url": "https://triples.agency/gtm-regex/recipes/meta-fbp-browser-id-cookie-format/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 47,
+        "name": "Validate GA4 Measurement ID Format (G-XXXXXXXXXX)",
+        "url": "https://triples.agency/gtm-regex/recipes/ga4-measurement-id-validation/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 48,
+        "name": "Validate Google Ads Conversion ID Format (AW-XXXXXXXXX)",
+        "url": "https://triples.agency/gtm-regex/recipes/google-ads-conversion-id-format/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 49,
+        "name": "Validate GTM Container ID Format (GTM-XXXXXXX)",
+        "url": "https://triples.agency/gtm-regex/recipes/gtm-container-id-validation/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 50,
+        "name": "Validate Clean Lowercase snake_case UTM Parameters",
+        "url": "https://triples.agency/gtm-regex/recipes/utm-snake-case-hygiene-validator/"
+      }
+    ]
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #F6FAF7;
+    --bg-tint: #EAF4EE;
+    --surface: #FFFFFF;
+    --navy: #0E1F17;
+    --body: #3D4F46;
+    --dim: #64786D;
+    --green: #17A05E;
+    --green-dark: #0E7A45;
+    --gold: #9A7014;
+    --line: #DCE8E0;
+    --dark: #0E1F17;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 12px 30px rgba(14, 31, 23, 0.06);
+    --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  html, body { overflow-x: clip; max-width: 100%; }
+  body {
+    font-family: var(--sans);
+    color: var(--body);
+    background:
+      radial-gradient(880px 400px at 8% 0%, rgba(23, 160, 94, 0.08), transparent 58%),
+      var(--bg);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(1160px, calc(100% - 32px)); margin: 0 auto; }
+
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; color: var(--navy); }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--green); color: #fff;
+    font-weight: 800; font-size: 18px;
+    display: flex; align-items: center; justify-content: center; flex: none;
+  }
+  .brand-copy strong { display: block; font-size: 16px; font-weight: 800; line-height: 1.1; }
+  .brand-copy span { display: block; font-size: 12px; color: var(--dim); font-weight: 600; }
+  .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 700; color: var(--navy); flex-wrap: wrap; }
+  .nav-links a:hover { color: var(--green); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 16px; border-radius: var(--radius-sm);
+    font-family: var(--sans); font-size: 13.5px; font-weight: 700;
+    cursor: pointer; border: 1px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover { background: var(--green-dark); color: #fff; }
+  .btn-outline { background: var(--surface); color: var(--navy); border-color: var(--line); }
+  .btn-outline:hover { border-color: var(--green); color: var(--green-dark); }
+  .btn-sm { padding: 7px 12px; font-size: 12.5px; }
+
+  .hero { padding: 44px 0 28px; }
+  .eyebrow {
+    display: inline-block; font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-dark);
+    background: var(--bg-tint); border: 1px solid var(--line);
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1.1; color: var(--navy);
+    max-width: 820px; margin-bottom: 12px;
+  }
+  .hero-sub { font-size: 16px; color: var(--body); max-width: 720px; margin-bottom: 22px; }
+
+  .controls-bar {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 22px;
+  }
+  .search-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .search-input {
+    flex: 1 1 280px; padding: 11px 14px; border-radius: var(--radius-sm);
+    border: 1px solid #C9DBCF; background: #FBFDFB; color: var(--navy);
+    font-family: var(--sans); font-size: 14.5px; font-weight: 600;
+  }
+  .search-input:focus { outline: 2px solid var(--green); border-color: var(--green); background: #fff; }
+  .count-pill {
+    font-family: var(--mono); font-size: 12.5px; font-weight: 600;
+    color: var(--green-dark); background: var(--bg-tint);
+    border: 1px solid var(--line); padding: 8px 12px; border-radius: 999px;
+  }
+  .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cat-btn {
+    padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--navy); font-family: var(--sans);
+    font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .cat-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+  .recipe-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+    margin-bottom: 36px;
+  }
+  .recipe-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .recipe-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .tag {
+    display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600;
+    padding: 3px 8px; border-radius: 6px; background: var(--bg-tint); color: var(--green-dark);
+  }
+  .tag--dark { background: #EDF2EF; color: var(--navy); }
+  .recipe-card h2 {
+    font-size: 17px; font-weight: 800; color: var(--navy);
+    line-height: 1.25; margin-bottom: 6px;
+  }
+  .recipe-card h2 a:hover { color: var(--green-dark); }
+  .recipe-summary { font-size: 13.5px; color: var(--body); margin-bottom: 10px; }
+  .regex-box {
+    background: var(--dark); color: #86EFAC; border-radius: 8px;
+    padding: 11px 13px; font-family: var(--mono); font-size: 12px;
+    line-height: 1.5; word-break: break-all; overflow-wrap: anywhere;
+  }
+  .card-actions {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; padding-top: 6px;
+  }
+  .copy-msg { font-size: 12px; font-weight: 700; color: var(--green-dark); }
+
+  /* Detail page */
+  .breadcrumb { font-size: 13px; color: var(--dim); margin-bottom: 14px; font-weight: 600; }
+  .breadcrumb a:hover { color: var(--green-dark); }
+  .detail-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 22px; align-items: start; margin-bottom: 32px; }
+  .panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px; box-shadow: var(--shadow);
+  }
+  .panel h2 { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+  .steps-list { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; color: var(--body); }
+  .sample-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .sample-pill {
+    font-family: var(--mono); font-size: 12px; padding: 5px 10px; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--bg); cursor: pointer;
+  }
+  .sample-pill--pos { border-color: #A7F3D0; background: #ECFDF5; color: #065F46; }
+  .sample-pill--neg { border-color: #FECACA; background: #FEF2F2; color: #991B1B; }
+  .tester-result {
+    margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+    font-family: var(--mono); font-size: 13px; font-weight: 600;
+  }
+  .tester-result--match { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+  .tester-result--nomatch { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+
+  /* Partners & Cross-sell */
+  .partners-section { padding: 16px 0 44px; }
+  .partners-head { margin-bottom: 16px; }
+  .partners-head h2 { font-size: 21px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+  .partners-head p { font-size: 14.5px; color: var(--dim); max-width: 720px; }
+  .partner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .partner-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .partner-tag {
+    display: inline-block; font-family: var(--mono); font-size: 10.5px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold);
+    background: #FEF9EC; border: 1px solid #F3E2B3; padding: 3px 8px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .partner-card h3 { font-size: 15.5px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+  .partner-card p { font-size: 13.5px; color: var(--body); }
+
+  .cleantrack-band {
+    background: var(--dark); color: #EAF4EE; border-radius: var(--radius);
+    padding: 24px 26px; margin-top: 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  }
+  .cleantrack-band h3 { font-size: 19px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+  .cleantrack-band p { font-size: 14px; color: #B4CEBF; max-width: 640px; }
+
+  footer { border-top: 1px solid var(--line); padding: 22px 0 34px; font-size: 13px; color: var(--dim); }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .recipe-grid, .detail-grid, .partner-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .wrap { width: 100%; max-width: 100%; padding: 0 16px; }
+    .btn { width: 100%; }
+    .card-actions .btn { width: auto; }
+  }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NFD63BGW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/gtm-regex/">
+        <div class="brand-mark" aria-hidden="true">S&sup3;</div>
+        <div class="brand-copy">
+          <strong>Triple S</strong>
+          <span>GA4 Event &amp; GTM Regex Recipe Library</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Library navigation">
+        <a href="/gtm-regex/">All 50 Recipes</a>
+        <a href="/adops-tools/">Ad-Ops Calculators</a>
+        <a href="/tracking-kit/#free-tool">Free Pixel Audit</a>
+      </nav>
+      <a class="btn btn-green" href="/tracking-kit/">Get CleanTrack Kit ($79)</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">50 Unit-Tested Recipes &middot; GTM + GA4 + Meta CAPI</span>
+        <h1>GA4 Event &amp; GTM Regex Recipe Library.</h1>
+        <p class="hero-sub">We compiled the 50 Google Tag Manager regex patterns and GA4 event triggers we reach for most across ecommerce, SaaS, and lead-generation accounts. Every pattern is unit-tested against positive and negative edge cases and ready to test live in your browser.</p>
+
+        <div class="controls-bar">
+          <div class="search-row">
+            <input id="recipe-search" class="search-input" type="search" placeholder="Search 50 recipes (e.g. thank-you, purchase, gclid, PII, event_id, _fbc)..." aria-label="Search GTM regex recipes">
+            <span class="count-pill" id="visible-count">Showing 50 of 50</span>
+          </div>
+          <div class="cat-pills" role="group" aria-label="Filter by category">
+          <button type="button" class="cat-btn active" data-cat="ALL">All (50)</button>
+          <button type="button" class="cat-btn" data-cat="Page Path &amp; URL Triggers">Page Path &amp; URL Triggers (10)</button>
+          <button type="button" class="cat-btn" data-cat="Click &amp; Engagement Triggers">Click &amp; Engagement Triggers (9)</button>
+          <button type="button" class="cat-btn" data-cat="Form &amp; Lead Generation">Form &amp; Lead Generation (8)</button>
+          <button type="button" class="cat-btn" data-cat="Ecommerce &amp; GA4 Events">Ecommerce &amp; GA4 Events (9)</button>
+          <button type="button" class="cat-btn" data-cat="Data Hygiene &amp; Bot Filtering">Data Hygiene &amp; Bot Filtering (7)</button>
+          <button type="button" class="cat-btn" data-cat="Meta Pixel &amp; Attribution">Meta Pixel &amp; Attribution (7)</button>
+          </div>
+        </div>
+
+        <div class="recipe-grid" id="recipe-grid">
+
+        <article class="recipe-card" data-category="Page Path &amp; URL Triggers" data-search="match thank-you &amp; order confirmation pages page path &amp; url triggers page path page view generate_lead ^\/(thank-you|thanks|order-confirmed|confirmation|success)(\/|$) fires lead or conversion tags on standard confirmation urls without accidentally matching blog posts that mention &quot;thank-you&quot; mid-slug.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Page Path &amp; URL Triggers</span>
+              <span class="tag tag--dark">Page Path</span>
+              <span class="tag tag--dark">generate_lead</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/thank-you-confirmation-pages/">Match Thank-You &amp; Order Confirmation Pages</a></h2>
+            <p class="recipe-summary">Fires lead or conversion tags on standard confirmation URLs without accidentally matching blog posts that mention &quot;thank-you&quot; mid-slug.</p>
+            <div class="regex-box">^\/(thank-you|thanks|order-confirmed|confirmation|success)(\/|$)</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^\/(thank-you|thanks|order-confirmed|confirmation|success)(\/|$)">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/thank-you-confirmation-pages/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Page Path &amp; URL Triggers" data-search="match multi-step checkout funnel urls page path &amp; url triggers page path page view begin_checkout ^\/checkout(\/(shipping|payment|review|billing))?\/?$ matches the core checkout entry and sub-steps while excluding order confirmation or cart pages.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Page Path &amp; URL Triggers</span>
+              <span class="tag tag--dark">Page Path</span>
+              <span class="tag tag--dark">begin_checkout</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/checkout-funnel-steps/">Match Multi-Step Checkout Funnel URLs</a></h2>
+            <p class="recipe-summary">Matches the core checkout entry and sub-steps while excluding order confirmation or cart pages.</p>
+            <div class="regex-box">^\/checkout(\/(shipping|payment|review|billing))?\/?$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^\/checkout(\/(shipping|payment|review|billing))?\/?$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/checkout-funnel-steps/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Page Path &amp; URL Triggers" data-search="match blog, guide &amp; resource articles (exclude index) page path &amp; url triggers page path scroll depth / page view article_read ^\/(blog|guides|resources|insights)\/[a-z0-9-]+\/?$ targets individual editorial articles for scroll-depth or engaged-read triggers while ignoring the category index page.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Page Path &amp; URL Triggers</span>
+              <span class="tag tag--dark">Page Path</span>
+              <span class="tag tag--dark">article_read</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/blog-and-article-paths/">Match Blog, Guide &amp; Resource Articles (Exclude Index)</a></h2>
+            <p class="recipe-summary">Targets individual editorial articles for scroll-depth or engaged-read triggers while ignoring the category index page.</p>
+            <div class="regex-box">^\/(blog|guides|resources|insights)\/[a-z0-9-]+\/?$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^\/(blog|guides|resources|insights)\/[a-z0-9-]+\/?$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/blog-and-article-paths/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Page Path &amp; URL Triggers" data-search="match localized language/region subdirectories page path &amp; url triggers page path regex table / page view page_view (content_group) ^\/(en|es|fr|de|pt|ja|ko)(-(us|gb|ca|au|mx|br))?(\/|$) detects iso language and optional region url prefixes so we can route locale-specific pixels or populate a ga4 market dimension.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Page Path &amp; URL Triggers</span>
+              <span class="tag tag--dark">Page Path</span>
+              <span class="tag tag--dark">page_view (content_group)</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/localized-subdirectory-urls/">Match Localized Language/Region Subdirectories</a></h2>
+            <p class="recipe-summary">Detects ISO language and optional region URL prefixes so we can route locale-specific pixels or populate a GA4 market dimension.</p>
+            <div class="regex-box">^\/(en|es|fr|de|pt|ja|ko)(-(us|gb|ca|au|mx|br))?(\/|$)</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^\/(en|es|fr|de|pt|ja|ko)(-(us|gb|ca|au|mx|br))?(\/|$)">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/localized-subdirectory-urls/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Page Path &amp; URL Triggers" data-search="match high-intent pricing &amp; plans pages page path &amp; url triggers page path page view view_pricing ^\/(pricing|plans|packages|rates)(\/[a-z0-9-]+)?\/?$ captures visits to pricing and tier comparison pages for remarketing audiences in google ads and meta.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Page Path &amp; URL Triggers</span>
+              <span class="tag tag--dark">Page Path</span>
+              <span class="tag tag--dark">view_pricing</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/pricing-and-plans-pages/">Match High-Intent Pricing &amp; Plans Pages</a></h2>
+            <p class="recipe-summary">Captures visits to pricing and tier comparison pages for remarketing audiences in Google Ads and Meta.</p>
+            <div class="regex-box">^\/(pricing|plans|packages|rates)(\/[a-z0-9-]+)?\/?$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^\/(pricing|plans|packages|rates)(\/[a-z0-9-]+)?\/?$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/pricing-and-plans-pages/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Page Path &amp; URL Triggers" data-search="match ecommerce product detail pages (pdp) page path &amp; url triggers page path page view view_item ^\/(products?|item|shop\/[a-z0-9-]+)\/[a-z0-9-]+\/?$ identifies individual product pages across shopify, woocommerce, and custom storefronts while ignoring collection index pages.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Page Path &amp; URL Triggers</span>
+              <span class="tag tag--dark">Page Path</span>
+              <span class="tag tag--dark">view_item</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/product-detail-pages/">Match Ecommerce Product Detail Pages (PDP)</a></h2>
+            <p class="recipe-summary">Identifies individual product pages across Shopify, WooCommerce, and custom storefronts while ignoring collection index pages.</p>
+            <div class="regex-box">^\/(products?|item|shop\/[a-z0-9-]+)\/[a-z0-9-]+\/?$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^\/(products?|item|shop\/[a-z0-9-]+)\/[a-z0-9-]+\/?$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/product-detail-pages/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Page Path &amp; URL Triggers" data-search="match cart, bag &amp; basket urls page path &amp; url triggers page path page view view_cart ^\/(cart|bag|basket|order-summary)\/?$ matches standalone cart pages across us and uk ecommerce storefronts without catching checkout or product slugs.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Page Path &amp; URL Triggers</span>
+              <span class="tag tag--dark">Page Path</span>
+              <span class="tag tag--dark">view_cart</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/cart-and-basket-pages/">Match Cart, Bag &amp; Basket URLs</a></h2>
+            <p class="recipe-summary">Matches standalone cart pages across US and UK ecommerce storefronts without catching checkout or product slugs.</p>
+            <div class="regex-box">^\/(cart|bag|basket|order-summary)\/?$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^\/(cart|bag|basket|order-summary)\/?$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/cart-and-basket-pages/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Page Path &amp; URL Triggers" data-search="match staging, dev &amp; preview hostnames (trigger exception) page path &amp; url triggers page hostname trigger exception blocking exception ^(localhost|127\.0\.0\.1|(staging|dev|test|preview)\.)|(\.(netlify\.app|vercel\.app|pages\.dev))$ use as a gtm trigger exception so test traffic on localhost or preview urls never pollutes production ga4 or ad pixels.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Page Path &amp; URL Triggers</span>
+              <span class="tag tag--dark">Page Hostname</span>
+              <span class="tag tag--dark">Blocking Exception</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/exclude-staging-and-preview-hosts/">Match Staging, Dev &amp; Preview Hostnames (Trigger Exception)</a></h2>
+            <p class="recipe-summary">Use as a GTM Trigger Exception so test traffic on localhost or preview URLs never pollutes production GA4 or ad pixels.</p>
+            <div class="regex-box">^(localhost|127\.0\.0\.1|(staging|dev|test|preview)\.)|(\.(netlify\.app|vercel\.app|pages\.dev))$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^(localhost|127\.0\.0\.1|(staging|dev|test|preview)\.)|(\.(netlify\.app|vercel\.app|pages\.dev))$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/exclude-staging-and-preview-hosts/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Page Path &amp; URL Triggers" data-search="detect paid ad click ids in query string (gclid, fbclid, ttclid, msclkid) page path &amp; url triggers page url page view / custom dimension paid_landing [?&amp;](gclid|gbraid|wbraid|fbclid|ttclid|msclkid)=[a-za-z0-9._-]+ detects whether a landing url carries a major ad platform click identifier for attribution qa or first-party cookie persistence.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Page Path &amp; URL Triggers</span>
+              <span class="tag tag--dark">Page URL</span>
+              <span class="tag tag--dark">paid_landing</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/paid-click-id-query-params/">Detect Paid Ad Click IDs in Query String (gclid, fbclid, ttclid, msclkid)</a></h2>
+            <p class="recipe-summary">Detects whether a landing URL carries a major ad platform click identifier for attribution QA or first-party cookie persistence.</p>
+            <div class="regex-box">[?&amp;](gclid|gbraid|wbraid|fbclid|ttclid|msclkid)=[A-Za-z0-9._-]+</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="[?&amp;](gclid|gbraid|wbraid|fbclid|ttclid|msclkid)=[A-Za-z0-9._-]+">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/paid-click-id-query-params/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Page Path &amp; URL Triggers" data-search="match case study &amp; proof pages page path &amp; url triggers page path page view view_case_study ^\/(case-studies|customers|results|work)\/[a-z0-9-]+\/?$ tracks b2b buyers reading individual proof pages so we can measure assisted conversions from case studies.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Page Path &amp; URL Triggers</span>
+              <span class="tag tag--dark">Page Path</span>
+              <span class="tag tag--dark">view_case_study</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/case-study-and-portfolio-pages/">Match Case Study &amp; Proof Pages</a></h2>
+            <p class="recipe-summary">Tracks B2B buyers reading individual proof pages so we can measure assisted conversions from case studies.</p>
+            <div class="regex-box">^\/(case-studies|customers|results|work)\/[a-z0-9-]+\/?$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^\/(case-studies|customers|results|work)\/[a-z0-9-]+\/?$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/case-study-and-portfolio-pages/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Click &amp; Engagement Triggers" data-search="track document, archive &amp; media file downloads click &amp; engagement triggers click url just links file_download \.(pdf|docx?|xlsx?|pptx?|csv|zip|gz|mp4)(\?.*|#.*)?$ captures clicks on downloadable assets even when query strings or url fragments are appended to the file link.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Click &amp; Engagement Triggers</span>
+              <span class="tag tag--dark">Click URL</span>
+              <span class="tag tag--dark">file_download</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/file-download-extensions/">Track Document, Archive &amp; Media File Downloads</a></h2>
+            <p class="recipe-summary">Captures clicks on downloadable assets even when query strings or URL fragments are appended to the file link.</p>
+            <div class="regex-box">\.(pdf|docx?|xlsx?|pptx?|csv|zip|gz|mp4)(\?.*|#.*)?$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="\.(pdf|docx?|xlsx?|pptx?|csv|zip|gz|mp4)(\?.*|#.*)?$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/file-download-extensions/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Click &amp; Engagement Triggers" data-search="track email (mailto:) &amp; phone (tel:) clicks click &amp; engagement triggers click url just links contact_click ^(mailto:|tel:).+ captures high-intent phone and email clicks in one clean trigger without creating separate tags for every contact link.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Click &amp; Engagement Triggers</span>
+              <span class="tag tag--dark">Click URL</span>
+              <span class="tag tag--dark">contact_click</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/mailto-and-tel-lead-links/">Track Email (mailto:) &amp; Phone (tel:) Clicks</a></h2>
+            <p class="recipe-summary">Captures high-intent phone and email clicks in one clean trigger without creating separate tags for every contact link.</p>
+            <div class="regex-box">^(mailto:|tel:).+</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^(mailto:|tel:).+">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/mailto-and-tel-lead-links/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Click &amp; Engagement Triggers" data-search="track outbound social profile clicks click &amp; engagement triggers click url just links social_click ^https?:\/\/(www\.)?(linkedin\.com|x\.com|twitter\.com|instagram\.com|youtube\.com|tiktok\.com)\/ matches outbound clicks to major social networks so you can separate social profile traffic from general outbound links.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Click &amp; Engagement Triggers</span>
+              <span class="tag tag--dark">Click URL</span>
+              <span class="tag tag--dark">social_click</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/social-profile-outbound-clicks/">Track Outbound Social Profile Clicks</a></h2>
+            <p class="recipe-summary">Matches outbound clicks to major social networks so you can separate social profile traffic from general outbound links.</p>
+            <div class="regex-box">^https?:\/\/(www\.)?(linkedin\.com|x\.com|twitter\.com|instagram\.com|youtube\.com|tiktok\.com)\/</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^https?:\/\/(www\.)?(linkedin\.com|x\.com|twitter\.com|instagram\.com|youtube\.com|tiktok\.com)\/">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/social-profile-outbound-clicks/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Click &amp; Engagement Triggers" data-search="track calendly, cal.com &amp; hubspot meeting links click &amp; engagement triggers click url just links book_call_click ^https?:\/\/([a-z0-9-]+\.)?(calendly\.com|cal\.com|meetings\.hubspot\.com|acuityscheduling\.com)\/ detects clicks on external scheduling links across the four most common b2b booking platforms.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Click &amp; Engagement Triggers</span>
+              <span class="tag tag--dark">Click URL</span>
+              <span class="tag tag--dark">book_call_click</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/booking-and-calendar-links/">Track Calendly, Cal.com &amp; HubSpot Meeting Links</a></h2>
+            <p class="recipe-summary">Detects clicks on external scheduling links across the four most common B2B booking platforms.</p>
+            <div class="regex-box">^https?:\/\/([a-z0-9-]+\.)?(calendly\.com|cal\.com|meetings\.hubspot\.com|acuityscheduling\.com)\/</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^https?:\/\/([a-z0-9-]+\.)?(calendly\.com|cal\.com|meetings\.hubspot\.com|acuityscheduling\.com)\/">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/booking-and-calendar-links/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Click &amp; Engagement Triggers" data-search="match high-intent cta button click text click &amp; engagement triggers click text all elements / just links cta_click ^(get started|book a call|request demo|start free trial|buy now|get the kit|schedule audit)$ matches exact primary cta labels case-insensitively without triggering on long body paragraphs that happen to contain those words.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Click &amp; Engagement Triggers</span>
+              <span class="tag tag--dark">Click Text</span>
+              <span class="tag tag--dark">cta_click</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/high-intent-cta-button-text/">Match High-Intent CTA Button Click Text</a></h2>
+            <p class="recipe-summary">Matches exact primary CTA labels case-insensitively without triggering on long body paragraphs that happen to contain those words.</p>
+            <div class="regex-box">^(get started|book a call|request demo|start free trial|buy now|get the kit|schedule audit)$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^(get started|book a call|request demo|start free trial|buy now|get the kit|schedule audit)$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/high-intent-cta-button-text/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Click &amp; Engagement Triggers" data-search="track whatsapp &amp; telegram chat lead clicks click &amp; engagement triggers click url just links messaging_click ^https?:\/\/(wa\.me|api\.whatsapp\.com|t\.me|m\.me)\/ tracks clicks into whatsapp, telegram, and facebook messenger — essential for emea, latam, and local service funnels.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Click &amp; Engagement Triggers</span>
+              <span class="tag tag--dark">Click URL</span>
+              <span class="tag tag--dark">messaging_click</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/whatsapp-and-messenger-clicks/">Track WhatsApp &amp; Telegram Chat Lead Clicks</a></h2>
+            <p class="recipe-summary">Tracks clicks into WhatsApp, Telegram, and Facebook Messenger — essential for EMEA, LATAM, and local service funnels.</p>
+            <div class="regex-box">^https?:\/\/(wa\.me|api\.whatsapp\.com|t\.me|m\.me)\/</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^https?:\/\/(wa\.me|api\.whatsapp\.com|t\.me|m\.me)\/">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/whatsapp-and-messenger-clicks/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Click &amp; Engagement Triggers" data-search="match same-page anchor jump links (#section) click &amp; engagement triggers click url just links anchor_click ^https?:\/\/[^#]+#[a-z0-9][a-z0-9_-]*$ captures table-of-contents and pricing jump-link clicks while ignoring bare &quot;#&quot; placeholder links.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Click &amp; Engagement Triggers</span>
+              <span class="tag tag--dark">Click URL</span>
+              <span class="tag tag--dark">anchor_click</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/anchor-jump-link-clicks/">Match Same-Page Anchor Jump Links (#section)</a></h2>
+            <p class="recipe-summary">Captures table-of-contents and pricing jump-link clicks while ignoring bare &quot;#&quot; placeholder links.</p>
+            <div class="regex-box">^https?:\/\/[^#]+#[a-z0-9][a-z0-9_-]*$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^https?:\/\/[^#]+#[a-z0-9][a-z0-9_-]*$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/anchor-jump-link-clicks/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Click &amp; Engagement Triggers" data-search="match youtube &amp; vimeo video embed urls click &amp; engagement triggers video url youtube video / click video_progress ^https?:\/\/(www\.|player\.)?(youtube\.com|youtu\.be|vimeo\.com)\/ restricts video tracking tags to valid youtube or vimeo sources and filters out stray iframe or local preview embeds.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Click &amp; Engagement Triggers</span>
+              <span class="tag tag--dark">Video URL</span>
+              <span class="tag tag--dark">video_progress</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/youtube-vimeo-embed-urls/">Match YouTube &amp; Vimeo Video Embed URLs</a></h2>
+            <p class="recipe-summary">Restricts video tracking tags to valid YouTube or Vimeo sources and filters out stray iframe or local preview embeds.</p>
+            <div class="regex-box">^https?:\/\/(www\.|player\.)?(youtube\.com|youtu\.be|vimeo\.com)\/</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^https?:\/\/(www\.|player\.)?(youtube\.com|youtu\.be|vimeo\.com)\/">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/youtube-vimeo-embed-urls/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Click &amp; Engagement Triggers" data-search="match monthly / annual pricing toggle clicks click &amp; engagement triggers click classes all elements pricing_toggle (^|\s)(billing-toggle|plan-switch|pricing-toggle|annual-toggle)(\s|$) matches specific css class names as whole tokens so partial class names like &quot;my-billing-toggle-wrapper&quot; do not double-fire.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Click &amp; Engagement Triggers</span>
+              <span class="tag tag--dark">Click Classes</span>
+              <span class="tag tag--dark">pricing_toggle</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/pricing-billing-toggle-clicks/">Match Monthly / Annual Pricing Toggle Clicks</a></h2>
+            <p class="recipe-summary">Matches specific CSS class names as whole tokens so partial class names like &quot;my-billing-toggle-wrapper&quot; do not double-fire.</p>
+            <div class="regex-box">(^|\s)(billing-toggle|plan-switch|pricing-toggle|annual-toggle)(\s|$)</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="(^|\s)(billing-toggle|plan-switch|pricing-toggle|annual-toggle)(\s|$)">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/pricing-billing-toggle-clicks/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Form &amp; Lead Generation" data-search="match lead, contact &amp; demo form ids form &amp; lead generation form id form submission generate_lead ^(contact|lead|demo|quote|audit|proposal)[-_]?form$ fires lead conversion tags only on actual lead-capture forms while ignoring search bars, login forms, and site filters.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Form &amp; Lead Generation</span>
+              <span class="tag tag--dark">Form ID</span>
+              <span class="tag tag--dark">generate_lead</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/lead-and-contact-form-ids/">Match Lead, Contact &amp; Demo Form IDs</a></h2>
+            <p class="recipe-summary">Fires lead conversion tags only on actual lead-capture forms while ignoring search bars, login forms, and site filters.</p>
+            <div class="regex-box">^(contact|lead|demo|quote|audit|proposal)[-_]?form$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^(contact|lead|demo|quote|audit|proposal)[-_]?form$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/lead-and-contact-form-ids/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Form &amp; Lead Generation" data-search="match newsletter &amp; subscribe form ids/classes form &amp; lead generation form id form submission newsletter_signup (newsletter|subscribe|optin|email-capture) separates low-intent newsletter signups from sales-qualified lead forms so ad platforms do not optimize for newsletter subscribers.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Form &amp; Lead Generation</span>
+              <span class="tag tag--dark">Form ID</span>
+              <span class="tag tag--dark">newsletter_signup</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/newsletter-signup-forms/">Match Newsletter &amp; Subscribe Form IDs/Classes</a></h2>
+            <p class="recipe-summary">Separates low-intent newsletter signups from sales-qualified lead forms so ad platforms do not optimize for newsletter subscribers.</p>
+            <div class="regex-box">(newsletter|subscribe|optin|email-capture)</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="(newsletter|subscribe|optin|email-capture)">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/newsletter-signup-forms/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Form &amp; Lead Generation" data-search="identify free webmail vs. work email domains form &amp; lead generation dlv - email_domain regex table generate_lead (lead_type) @?(gmail\.com|yahoo\.com|hotmail\.com|outlook\.com|icloud\.com|aol\.com|proton\.me|protonmail\.com)$ classifies b2b leads into work_email vs. personal_email inside a gtm regex table before hashing or sending lead quality signals.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Form &amp; Lead Generation</span>
+              <span class="tag tag--dark">dlv - email_domain</span>
+              <span class="tag tag--dark">generate_lead (lead_type)</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/free-webmail-domain-detector/">Identify Free Webmail vs. Work Email Domains</a></h2>
+            <p class="recipe-summary">Classifies B2B leads into work_email vs. personal_email inside a GTM RegEx Table before hashing or sending lead quality signals.</p>
+            <div class="regex-box">@?(gmail\.com|yahoo\.com|hotmail\.com|outlook\.com|icloud\.com|aol\.com|proton\.me|protonmail\.com)$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="@?(gmail\.com|yahoo\.com|hotmail\.com|outlook\.com|icloud\.com|aol\.com|proton\.me|protonmail\.com)$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/free-webmail-domain-detector/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Form &amp; Lead Generation" data-search="validate e.164 international phone numbers (enhanced conversions) form &amp; lead generation dlv - user_phone variable qa / pre-hash enhanced conversions qa ^\+[1-9]\d{7,14}$ validates that a phone number is formatted in strict e.164 (+countrycode + digits) before google enhanced conversions or meta capi hashing.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Form &amp; Lead Generation</span>
+              <span class="tag tag--dark">dlv - user_phone</span>
+              <span class="tag tag--dark">Enhanced Conversions QA</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/e164-phone-number-validation/">Validate E.164 International Phone Numbers (Enhanced Conversions)</a></h2>
+            <p class="recipe-summary">Validates that a phone number is formatted in strict E.164 (+countrycode + digits) before Google Enhanced Conversions or Meta CAPI hashing.</p>
+            <div class="regex-box">^\+[1-9]\d{7,14}$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^\+[1-9]\d{7,14}$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/e164-phone-number-validation/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Form &amp; Lead Generation" data-search="match multi-step form final completion event form &amp; lead generation event custom event generate_lead ^(form_complete|quiz_submitted|application_submitted|step_final_submit)$ consolidates final-step submission events across multi-step lead flows into one clean conversion trigger.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Form &amp; Lead Generation</span>
+              <span class="tag tag--dark">Event</span>
+              <span class="tag tag--dark">generate_lead</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/multistep-form-final-step/">Match Multi-Step Form Final Completion Event</a></h2>
+            <p class="recipe-summary">Consolidates final-step submission events across multi-step lead flows into one clean conversion trigger.</p>
+            <div class="regex-box">^(form_complete|quiz_submitted|application_submitted|step_final_submit)$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^(form_complete|quiz_submitted|application_submitted|step_final_submit)$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/multistep-form-final-step/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Form &amp; Lead Generation" data-search="match demo, audit &amp; quote request landing pages form &amp; lead generation page path page view view_lead_page ^\/(request-demo|book-demo|free-audit|ads-audit|get-quote|contact)(\/|$) groups bottom-of-funnel lead capture pages to measure form-view-to-submission conversion rate in ga4.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Form &amp; Lead Generation</span>
+              <span class="tag tag--dark">Page Path</span>
+              <span class="tag tag--dark">view_lead_page</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/quote-and-demo-request-paths/">Match Demo, Audit &amp; Quote Request Landing Pages</a></h2>
+            <p class="recipe-summary">Groups bottom-of-funnel lead capture pages to measure form-view-to-submission conversion rate in GA4.</p>
+            <div class="regex-box">^\/(request-demo|book-demo|free-audit|ads-audit|get-quote|contact)(\/|$)</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^\/(request-demo|book-demo|free-audit|ads-audit|get-quote|contact)(\/|$)">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/quote-and-demo-request-paths/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Form &amp; Lead Generation" data-search="exclude careers &amp; job application pages (trigger exception) form &amp; lead generation page path trigger exception blocking exception ^\/(careers|jobs|hiring|apply|open-roles)(\/|$) prevents job applicant form submissions from firing sales generate_lead events and training ad algorithms on job seekers.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Form &amp; Lead Generation</span>
+              <span class="tag tag--dark">Page Path</span>
+              <span class="tag tag--dark">Blocking Exception</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/exclude-careers-and-job-forms/">Exclude Careers &amp; Job Application Pages (Trigger Exception)</a></h2>
+            <p class="recipe-summary">Prevents job applicant form submissions from firing sales generate_lead events and training ad algorithms on job seekers.</p>
+            <div class="regex-box">^\/(careers|jobs|hiring|apply|open-roles)(\/|$)</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^\/(careers|jobs|hiring|apply|open-roles)(\/|$)">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/exclude-careers-and-job-forms/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Form &amp; Lead Generation" data-search="match third-party embedded form &amp; scheduler events form &amp; lead generation event custom event generate_lead ^(hsformcallback|typeform_submit|calendly\.event_scheduled|chili_piper_booked)$ captures standardized postmessage listener events from hubspot, typeform, calendly, and chili piper embeds.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Form &amp; Lead Generation</span>
+              <span class="tag tag--dark">Event</span>
+              <span class="tag tag--dark">generate_lead</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/hubspot-typeform-calendly-events/">Match Third-Party Embedded Form &amp; Scheduler Events</a></h2>
+            <p class="recipe-summary">Captures standardized postMessage listener events from HubSpot, Typeform, Calendly, and Chili Piper embeds.</p>
+            <div class="regex-box">^(hsFormCallback|typeform_submit|calendly\.event_scheduled|chili_piper_booked)$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^(hsFormCallback|typeform_submit|calendly\.event_scheduled|chili_piper_booked)$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/hubspot-typeform-calendly-events/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Ecommerce &amp; GA4 Events" data-search="match all ga4 standard ecommerce funnel events ecommerce &amp; ga4 events event custom event {{event}} (dynamic) ^(view_item_list|select_item|view_item|add_to_cart|remove_from_cart|view_cart|begin_checkout|add_shipping_info|add_payment_info|purchase)$ powers a single consolidated ga4 ecommerce event tag in gtm using {{event}} as the event name and &quot;send ecommerce data&quot; checked.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Ecommerce &amp; GA4 Events</span>
+              <span class="tag tag--dark">Event</span>
+              <span class="tag tag--dark">{{Event}} (Dynamic)</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/ga4-standard-ecommerce-events/">Match All GA4 Standard Ecommerce Funnel Events</a></h2>
+            <p class="recipe-summary">Powers a single consolidated GA4 Ecommerce Event tag in GTM using {{Event}} as the Event Name and &quot;Send Ecommerce data&quot; checked.</p>
+            <div class="regex-box">^(view_item_list|select_item|view_item|add_to_cart|remove_from_cart|view_cart|begin_checkout|add_shipping_info|add_payment_info|purchase)$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^(view_item_list|select_item|view_item|add_to_cart|remove_from_cart|view_cart|begin_checkout|add_shipping_info|add_payment_info|purchase)$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/ga4-standard-ecommerce-events/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Ecommerce &amp; GA4 Events" data-search="validate non-empty order / transaction id format ecommerce &amp; ga4 events dlv - ecommerce.transaction_id custom event condition purchase ^[a-za-z0-9][a-za-z0-9_-]{3,47}$ ensures purchase tags only fire when a real alphanumeric transaction_id is present, blocking null, &quot;undefined&quot;, or empty string fires.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Ecommerce &amp; GA4 Events</span>
+              <span class="tag tag--dark">dlv - ecommerce.transaction_id</span>
+              <span class="tag tag--dark">purchase</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/purchase-transaction-id-format/">Validate Non-Empty Order / Transaction ID Format</a></h2>
+            <p class="recipe-summary">Ensures purchase tags only fire when a real alphanumeric transaction_id is present, blocking null, &quot;undefined&quot;, or empty string fires.</p>
+            <div class="regex-box">^[A-Za-z0-9][A-Za-z0-9_-]{3,47}$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^[A-Za-z0-9][A-Za-z0-9_-]{3,47}$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/purchase-transaction-id-format/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Ecommerce &amp; GA4 Events" data-search="validate iso-4217 3-letter currency codes ecommerce &amp; ga4 events dlv - ecommerce.currency variable qa purchase / begin_checkout ^(usd|eur|gbp|cad|aud|nzd|jpy|chf|sek|nok|dkk|pln|brl|mxn|aed|sgd|kzt)$ catches invalid currency strings like &quot;$&quot; or &quot;dollars&quot; that cause ga4 and meta conversions api to silently drop revenue values.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Ecommerce &amp; GA4 Events</span>
+              <span class="tag tag--dark">dlv - ecommerce.currency</span>
+              <span class="tag tag--dark">purchase / begin_checkout</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/iso-4217-currency-code/">Validate ISO-4217 3-Letter Currency Codes</a></h2>
+            <p class="recipe-summary">Catches invalid currency strings like &quot;$&quot; or &quot;dollars&quot; that cause GA4 and Meta Conversions API to silently drop revenue values.</p>
+            <div class="regex-box">^(USD|EUR|GBP|CAD|AUD|NZD|JPY|CHF|SEK|NOK|DKK|PLN|BRL|MXN|AED|SGD|KZT)$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^(USD|EUR|GBP|CAD|AUD|NZD|JPY|CHF|SEK|NOK|DKK|PLN|BRL|MXN|AED|SGD|KZT)$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/iso-4217-currency-code/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Ecommerce &amp; GA4 Events" data-search="match product sku / item id prefixes by category ecommerce &amp; ga4 events dlv - item_id regex table view_item / purchase ^(kit|saas|sub|bundle)-[a-z0-9]{3,16}$ segments digital kits, subscriptions, and bundles by sku prefix for margin-aware roas reporting.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Ecommerce &amp; GA4 Events</span>
+              <span class="tag tag--dark">dlv - item_id</span>
+              <span class="tag tag--dark">view_item / purchase</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/sku-item-id-prefix-matcher/">Match Product SKU / Item ID Prefixes by Category</a></h2>
+            <p class="recipe-summary">Segments digital kits, subscriptions, and bundles by SKU prefix for margin-aware ROAS reporting.</p>
+            <div class="regex-box">^(KIT|SAAS|SUB|BUNDLE)-[A-Z0-9]{3,16}$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^(KIT|SAAS|SUB|BUNDLE)-[A-Z0-9]{3,16}$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/sku-item-id-prefix-matcher/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Ecommerce &amp; GA4 Events" data-search="validate promo / coupon code syntax ecommerce &amp; ga4 events dlv - ecommerce.coupon custom event condition purchase (coupon) ^[a-z0-9][a-z0-9_-]{2,24}$ confirms a real coupon code was applied before firing affiliate or promo-attribution tags.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Ecommerce &amp; GA4 Events</span>
+              <span class="tag tag--dark">dlv - ecommerce.coupon</span>
+              <span class="tag tag--dark">purchase (coupon)</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/coupon-promo-code-format/">Validate Promo / Coupon Code Syntax</a></h2>
+            <p class="recipe-summary">Confirms a real coupon code was applied before firing affiliate or promo-attribution tags.</p>
+            <div class="regex-box">^[A-Z0-9][A-Z0-9_-]{2,24}$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^[A-Z0-9][A-Z0-9_-]{2,24}$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/coupon-promo-code-format/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Ecommerce &amp; GA4 Events" data-search="match subscription &amp; recurring plan checkout paths ecommerce &amp; ga4 events page path page view / regex table begin_checkout (billing_type) \/(subscribe|subscription|membership|recurring|monthly|annual)(\/|$) distinguishes recurring subscription checkouts from one-time purchases so you can bid higher on ltv customers.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Ecommerce &amp; GA4 Events</span>
+              <span class="tag tag--dark">Page Path</span>
+              <span class="tag tag--dark">begin_checkout (billing_type)</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/subscription-vs-onetime-slug/">Match Subscription &amp; Recurring Plan Checkout Paths</a></h2>
+            <p class="recipe-summary">Distinguishes recurring subscription checkouts from one-time purchases so you can bid higher on LTV customers.</p>
+            <div class="regex-box">\/(subscribe|subscription|membership|recurring|monthly|annual)(\/|$)</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="\/(subscribe|subscription|membership|recurring|monthly|annual)(\/|$)">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/subscription-vs-onetime-slug/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Ecommerce &amp; GA4 Events" data-search="match saas signup, trial start &amp; activation events ecommerce &amp; ga4 events event custom event {{event}} ^(sign_up|start_trial|trial_started|workspace_created|onboarding_complete)$ triggers ga4 and meta completeregistration / starttrial tags across plg saas onboarding milestones.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Ecommerce &amp; GA4 Events</span>
+              <span class="tag tag--dark">Event</span>
+              <span class="tag tag--dark">{{Event}}</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/saas-signup-and-trial-events/">Match SaaS Signup, Trial Start &amp; Activation Events</a></h2>
+            <p class="recipe-summary">Triggers GA4 and Meta CompleteRegistration / StartTrial tags across PLG SaaS onboarding milestones.</p>
+            <div class="regex-box">^(sign_up|start_trial|trial_started|workspace_created|onboarding_complete)$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^(sign_up|start_trial|trial_started|workspace_created|onboarding_complete)$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/saas-signup-and-trial-events/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Ecommerce &amp; GA4 Events" data-search="match cancellation &amp; refund pages (exclude from conversion tags) ecommerce &amp; ga4 events page path trigger exception blocking exception ^\/(cancel|cancellation|refund|return-request|unsubscribe)(\/|$) blocks purchase or lead conversion tags from accidentally firing on cancellation confirmation or return-label pages.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Ecommerce &amp; GA4 Events</span>
+              <span class="tag tag--dark">Page Path</span>
+              <span class="tag tag--dark">Blocking Exception</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/exclude-refund-and-cancel-paths/">Match Cancellation &amp; Refund Pages (Exclude from Conversion Tags)</a></h2>
+            <p class="recipe-summary">Blocks purchase or lead conversion tags from accidentally firing on cancellation confirmation or return-label pages.</p>
+            <div class="regex-box">^\/(cancel|cancellation|refund|return-request|unsubscribe)(\/|$)</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^\/(cancel|cancellation|refund|return-request|unsubscribe)(\/|$)">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/exclude-refund-and-cancel-paths/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Ecommerce &amp; GA4 Events" data-search="match deduplicated spa clean_page_view custom events ecommerce &amp; ga4 events event custom event page_view ^(clean_page_view|virtual_page_view)$ works with our cleantrack pattern: disable auto page_view on ga4 config and fire page_view only from a deduplicated custom event.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Ecommerce &amp; GA4 Events</span>
+              <span class="tag tag--dark">Event</span>
+              <span class="tag tag--dark">page_view</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/clean-spa-page-view-event/">Match Deduplicated SPA clean_page_view Custom Events</a></h2>
+            <p class="recipe-summary">Works with our CleanTrack pattern: disable auto page_view on GA4 Config and fire page_view only from a deduplicated custom event.</p>
+            <div class="regex-box">^(clean_page_view|virtual_page_view)$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^(clean_page_view|virtual_page_view)$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/clean-spa-page-view-event/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Data Hygiene &amp; Bot Filtering" data-search="detect pii email leaks in urls (plain or url-encoded) data hygiene &amp; bot filtering page url variable sanitizer / qa pii redaction guard [a-za-z0-9._%+-]+(@|%40)[a-za-z0-9.-]+\.[a-za-z]{2,} detects accidental email addresses inside query strings (including %40-encoded emails) so you can redact them before ga4 ingestion.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Data Hygiene &amp; Bot Filtering</span>
+              <span class="tag tag--dark">Page URL</span>
+              <span class="tag tag--dark">PII Redaction Guard</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/pii-email-in-url-detector/">Detect PII Email Leaks in URLs (Plain or URL-Encoded)</a></h2>
+            <p class="recipe-summary">Detects accidental email addresses inside query strings (including %40-encoded emails) so you can redact them before GA4 ingestion.</p>
+            <div class="regex-box">[A-Za-z0-9._%+-]+(@|%40)[A-Za-z0-9.-]+\.[A-Za-z]{2,}</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="[A-Za-z0-9._%+-]+(@|%40)[A-Za-z0-9.-]+\.[A-Za-z]{2,}">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/pii-email-in-url-detector/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Data Hygiene &amp; Bot Filtering" data-search="detect pii phone number leaks in query strings data hygiene &amp; bot filtering page url variable sanitizer / qa pii redaction guard [?&amp;](phone|tel|mobile|cell)=[^&amp;]*\d{7,} flags urls carrying phone numbers in common query parameters so gtm can strip them before sending page_location to ga4.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Data Hygiene &amp; Bot Filtering</span>
+              <span class="tag tag--dark">Page URL</span>
+              <span class="tag tag--dark">PII Redaction Guard</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/pii-phone-in-url-detector/">Detect PII Phone Number Leaks in Query Strings</a></h2>
+            <p class="recipe-summary">Flags URLs carrying phone numbers in common query parameters so GTM can strip them before sending page_location to GA4.</p>
+            <div class="regex-box">[?&amp;](phone|tel|mobile|cell)=[^&amp;]*\d{7,}</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="[?&amp;](phone|tel|mobile|cell)=[^&amp;]*\d{7,}">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/pii-phone-in-url-detector/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Data Hygiene &amp; Bot Filtering" data-search="match payment gateway domains for ga4 referral exclusion data hygiene &amp; bot filtering page referrer ga4 admin -&gt; list unwanted referrals ga4 unwanted referral list (^|\.)(stripe\.com|checkout\.stripe\.com|paypal\.com|shop\.app|klarna\.com|afterpay\.com|adyen\.com|razorpay\.com)$ prevents third-party payment redirects from hijacking purchase attribution and turning paid conversions into &quot;paypal.com / referral&quot;.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Data Hygiene &amp; Bot Filtering</span>
+              <span class="tag tag--dark">Page Referrer</span>
+              <span class="tag tag--dark">GA4 Unwanted Referral List</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/payment-gateway-referral-exclusions/">Match Payment Gateway Domains for GA4 Referral Exclusion</a></h2>
+            <p class="recipe-summary">Prevents third-party payment redirects from hijacking purchase attribution and turning paid conversions into &quot;paypal.com / referral&quot;.</p>
+            <div class="regex-box">(^|\.)(stripe\.com|checkout\.stripe\.com|paypal\.com|shop\.app|klarna\.com|afterpay\.com|adyen\.com|razorpay\.com)$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="(^|\.)(stripe\.com|checkout\.stripe\.com|paypal\.com|shop\.app|klarna\.com|afterpay\.com|adyen\.com|razorpay\.com)$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/payment-gateway-referral-exclusions/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Data Hygiene &amp; Bot Filtering" data-search="match common headless bots, scrapers &amp; uptime monitors data hygiene &amp; bot filtering custom js - user agent trigger exception / sgtm bot blocking exception (headlesschrome|phantomjs|puppeteer|playwright|googlebot|bingbot|ahrefsbot|semrushbot|pingdom|uptimerobot|statuscake|bytespider) filters out synthetic monitors and seo crawlers that execute javascript and inflate session counts or distort conversion rates.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Data Hygiene &amp; Bot Filtering</span>
+              <span class="tag tag--dark">Custom JS - User Agent</span>
+              <span class="tag tag--dark">Bot Blocking Exception</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/bot-and-crawler-user-agent-filter/">Match Common Headless Bots, Scrapers &amp; Uptime Monitors</a></h2>
+            <p class="recipe-summary">Filters out synthetic monitors and SEO crawlers that execute JavaScript and inflate session counts or distort conversion rates.</p>
+            <div class="regex-box">(HeadlessChrome|PhantomJS|Puppeteer|Playwright|Googlebot|Bingbot|AhrefsBot|SemrushBot|Pingdom|UptimeRobot|StatusCake|Bytespider)</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="(HeadlessChrome|PhantomJS|Puppeteer|Playwright|Googlebot|Bingbot|AhrefsBot|SemrushBot|Pingdom|UptimeRobot|StatusCake|Bytespider)">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/bot-and-crawler-user-agent-filter/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Data Hygiene &amp; Bot Filtering" data-search="detect meta, tiktok &amp; linkedin in-app browsers data hygiene &amp; bot filtering custom js - user agent regex table page_view (browser_context) (fban|fbav|instagram|musical_ly|bytedancewebview|tiktok|linkedinapp) flags mobile ad clicks opened inside meta, instagram, tiktok, or linkedin webviews where cookie persistence and apple pay behave differently.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Data Hygiene &amp; Bot Filtering</span>
+              <span class="tag tag--dark">Custom JS - User Agent</span>
+              <span class="tag tag--dark">page_view (browser_context)</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/in-app-browser-user-agent-detector/">Detect Meta, TikTok &amp; LinkedIn In-App Browsers</a></h2>
+            <p class="recipe-summary">Flags mobile ad clicks opened inside Meta, Instagram, TikTok, or LinkedIn webviews where cookie persistence and Apple Pay behave differently.</p>
+            <div class="regex-box">(FBAN|FBAV|Instagram|Musical_ly|BytedanceWebview|TikTok|LinkedInApp)</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="(FBAN|FBAV|Instagram|Musical_ly|BytedanceWebview|TikTok|LinkedInApp)">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/in-app-browser-user-agent-detector/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Data Hygiene &amp; Bot Filtering" data-search="detect uppercase characters in page path (url fragmentation audit) data hygiene &amp; bot filtering page path ga4 exploration / qa url hygiene audit [a-z] finds mixed-case urls like /pricing vs /pricing that split ga4 page reports into duplicate rows.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Data Hygiene &amp; Bot Filtering</span>
+              <span class="tag tag--dark">Page Path</span>
+              <span class="tag tag--dark">URL Hygiene Audit</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/uppercase-or-trailing-slash-path-audit/">Detect Uppercase Characters in Page Path (URL Fragmentation Audit)</a></h2>
+            <p class="recipe-summary">Finds mixed-case URLs like /Pricing vs /pricing that split GA4 page reports into duplicate rows.</p>
+            <div class="regex-box">[A-Z]</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="[A-Z]">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/uppercase-or-trailing-slash-path-audit/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Data Hygiene &amp; Bot Filtering" data-search="match private rfc-1918 internal ipv4 addresses (sgtm) data hygiene &amp; bot filtering event data - ip_override sgtm internal traffic filter traffic_type = internal ^(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3})$ identifies private network ipv4 ranges in server-side gtm or log pipelines so internal proxy traffic is tagged as internal.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Data Hygiene &amp; Bot Filtering</span>
+              <span class="tag tag--dark">Event Data - ip_override</span>
+              <span class="tag tag--dark">traffic_type = internal</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/internal-ipv4-cidr-regex/">Match Private RFC-1918 Internal IPv4 Addresses (sGTM)</a></h2>
+            <p class="recipe-summary">Identifies private network IPv4 ranges in server-side GTM or log pipelines so internal proxy traffic is tagged as internal.</p>
+            <div class="regex-box">^(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3})$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3})$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/internal-ipv4-cidr-regex/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Meta Pixel &amp; Attribution" data-search="validate uuidv4 event_id for meta pixel + capi deduplication meta pixel &amp; attribution dlv - event_id variable qa / conversion guard purchase / generate_lead (event_id) ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$ verifies that every conversion event carries a valid rfc-4122 uuidv4 event_id shared between browser meta pixel and server capi.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Meta Pixel &amp; Attribution</span>
+              <span class="tag tag--dark">dlv - event_id</span>
+              <span class="tag tag--dark">purchase / generate_lead (event_id)</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/uuidv4-event-id-validation/">Validate UUIDv4 event_id for Meta Pixel + CAPI Deduplication</a></h2>
+            <p class="recipe-summary">Verifies that every conversion event carries a valid RFC-4122 UUIDv4 event_id shared between browser Meta Pixel and server CAPI.</p>
+            <div class="regex-box">^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/uuidv4-event-id-validation/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Meta Pixel &amp; Attribution" data-search="validate meta _fbc click id cookie format (emq boost) meta pixel &amp; attribution 1st party cookie - _fbc sgtm / capi qa meta capi user_data.fbc ^fb\.1\.\d{13}\.[a-za-z0-9_-]{10,}$ validates the exact meta _fbc cookie structure (fb.1.&lt;timestamp_ms&gt;.&lt;fbclid&gt;) before forwarding to conversions api for higher event match quality.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Meta Pixel &amp; Attribution</span>
+              <span class="tag tag--dark">1st Party Cookie - _fbc</span>
+              <span class="tag tag--dark">Meta CAPI user_data.fbc</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/meta-fbc-click-id-cookie-format/">Validate Meta _fbc Click ID Cookie Format (EMQ Boost)</a></h2>
+            <p class="recipe-summary">Validates the exact Meta _fbc cookie structure (fb.1.&lt;timestamp_ms&gt;.&lt;fbclid&gt;) before forwarding to Conversions API for higher Event Match Quality.</p>
+            <div class="regex-box">^fb\.1\.\d{13}\.[A-Za-z0-9_-]{10,}$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^fb\.1\.\d{13}\.[A-Za-z0-9_-]{10,}$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/meta-fbc-click-id-cookie-format/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Meta Pixel &amp; Attribution" data-search="validate meta _fbp browser id cookie format meta pixel &amp; attribution 1st party cookie - _fbp sgtm / capi qa meta capi user_data.fbp ^fb\.1\.\d{13}\.\d{8,16}$ confirms the _fbp browser identifier cookie is well-formed before sending server-side meta conversions api payloads.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Meta Pixel &amp; Attribution</span>
+              <span class="tag tag--dark">1st Party Cookie - _fbp</span>
+              <span class="tag tag--dark">Meta CAPI user_data.fbp</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/meta-fbp-browser-id-cookie-format/">Validate Meta _fbp Browser ID Cookie Format</a></h2>
+            <p class="recipe-summary">Confirms the _fbp browser identifier cookie is well-formed before sending server-side Meta Conversions API payloads.</p>
+            <div class="regex-box">^fb\.1\.\d{13}\.\d{8,16}$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^fb\.1\.\d{13}\.\d{8,16}$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/meta-fbp-browser-id-cookie-format/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Meta Pixel &amp; Attribution" data-search="validate ga4 measurement id format (g-xxxxxxxxxx) meta pixel &amp; attribution constant - ga4 measurement id config qa google tag config ^g-[a-z0-9]{7,12}$ validates ga4 measurement ids in ci checks, multi-brand lookup tables, and snippet generators.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Meta Pixel &amp; Attribution</span>
+              <span class="tag tag--dark">Constant - GA4 Measurement ID</span>
+              <span class="tag tag--dark">Google Tag Config</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/ga4-measurement-id-validation/">Validate GA4 Measurement ID Format (G-XXXXXXXXXX)</a></h2>
+            <p class="recipe-summary">Validates GA4 Measurement IDs in CI checks, multi-brand lookup tables, and snippet generators.</p>
+            <div class="regex-box">^G-[A-Z0-9]{7,12}$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^G-[A-Z0-9]{7,12}$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/ga4-measurement-id-validation/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Meta Pixel &amp; Attribution" data-search="validate google ads conversion id format (aw-xxxxxxxxx) meta pixel &amp; attribution constant - google ads id config qa google ads conversion ^aw-\d{9,11}$ validates google ads aw- account conversion ids in lookup tables and multi-client agency gtm templates.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Meta Pixel &amp; Attribution</span>
+              <span class="tag tag--dark">Constant - Google Ads ID</span>
+              <span class="tag tag--dark">Google Ads Conversion</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/google-ads-conversion-id-format/">Validate Google Ads Conversion ID Format (AW-XXXXXXXXX)</a></h2>
+            <p class="recipe-summary">Validates Google Ads AW- account conversion IDs in lookup tables and multi-client agency GTM templates.</p>
+            <div class="regex-box">^AW-\d{9,11}$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^AW-\d{9,11}$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/google-ads-conversion-id-format/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Meta Pixel &amp; Attribution" data-search="validate gtm container id format (gtm-xxxxxxx) meta pixel &amp; attribution container id config qa container audit ^gtm-[a-z0-9]{6,9}$ validates google tag manager container ids in automated qa scripts and environment-switching templates.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Meta Pixel &amp; Attribution</span>
+              <span class="tag tag--dark">Container ID</span>
+              <span class="tag tag--dark">Container Audit</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/gtm-container-id-validation/">Validate GTM Container ID Format (GTM-XXXXXXX)</a></h2>
+            <p class="recipe-summary">Validates Google Tag Manager container IDs in automated QA scripts and environment-switching templates.</p>
+            <div class="regex-box">^GTM-[A-Z0-9]{6,9}$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^GTM-[A-Z0-9]{6,9}$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/gtm-container-id-validation/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="recipe-card" data-category="Meta Pixel &amp; Attribution" data-search="validate clean lowercase snake_case utm parameters meta pixel &amp; attribution url - utm_campaign qa / attribution governance utm governance qa ^[a-z0-9]+([_-][a-z0-9]+)*$ verifies that static utm_source, utm_medium, and utm_campaign values are strictly lowercase with underscores or hyphens and zero spaces.">
+          <div>
+            <div class="recipe-meta">
+              <span class="tag">Meta Pixel &amp; Attribution</span>
+              <span class="tag tag--dark">URL - utm_campaign</span>
+              <span class="tag tag--dark">UTM Governance QA</span>
+            </div>
+            <h2><a href="/gtm-regex/recipes/utm-snake-case-hygiene-validator/">Validate Clean Lowercase snake_case UTM Parameters</a></h2>
+            <p class="recipe-summary">Verifies that static utm_source, utm_medium, and utm_campaign values are strictly lowercase with underscores or hyphens and zero spaces.</p>
+            <div class="regex-box">^[a-z0-9]+([_-][a-z0-9]+)*$</div>
+          </div>
+          <div class="card-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm copy-regex-btn" data-regex="^[a-z0-9]+([_-][a-z0-9]+)*$">Copy Regex</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+            <a class="btn btn-outline btn-sm" href="/gtm-regex/recipes/utm-snake-case-hygiene-validator/">Test &amp; Setup Guide &rarr;</a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="partners-section" aria-label="Recommended Analytics &amp; Tagging Stack">
+      <div class="wrap">
+        <div class="partners-head">
+          <h2>Recommended Tagging &amp; Server-Side Analytics Stack</h2>
+          <p>Tools we pair with clean GTM trigger hygiene and GA4 event schemas. Partner slots below are clearly marked for recurring SaaS referral links.</p>
+        </div>
+        <div class="partner-grid">
+          <div class="partner-card" data-affiliate-slot="server-side-tracking">
+            <div>
+              <span class="partner-tag">Affiliate Partner Slot &middot; sGTM</span>
+              <h3>Managed Server-Side GTM Hosting</h3>
+              <p>Deploy a custom-domain sGTM container for first-party GA4 collection and Meta Conversions API without managing cloud infra.</p>
+            </div>
+            <a class="btn btn-outline" href="#affiliate-slot-sgtm" rel="sponsored noopener">Configure Partner Link &rarr;</a>
+          </div>
+          <div class="partner-card" data-affiliate-slot="analytics-qa">
+            <div>
+              <span class="partner-tag">Affiliate Partner Slot &middot; Monitoring</span>
+              <h3>Automated Tag &amp; DataLayer Monitoring</h3>
+              <p>Run scheduled synthetic checks across checkout and lead forms so broken GTM triggers are caught before ad spend leaks.</p>
+            </div>
+            <a class="btn btn-outline" href="#affiliate-slot-qa" rel="sponsored noopener">Configure Partner Link &rarr;</a>
+          </div>
+          <div class="partner-card" data-affiliate-slot="reporting-connectors">
+            <div>
+              <span class="partner-tag">Affiliate Partner Slot &middot; Reporting</span>
+              <h3>GA4 &amp; Paid Media Data Connectors</h3>
+              <p>Blend clean GA4 Key Events with Google, Meta, and TikTok ad spend in Looker Studio or BigQuery automatically.</p>
+            </div>
+            <a class="btn btn-outline" href="#affiliate-slot-connectors" rel="sponsored noopener">Configure Partner Link &rarr;</a>
+          </div>
+        </div>
+
+        <div class="cleantrack-band">
+          <div>
+            <h3>Want a production GTM container with UUIDv4 Meta deduplication already wired?</h3>
+            <p>Run our free 10-second browser audit script on your live site &mdash; or import our CleanTrack GTM container and JS deduplication helper in 15 minutes.</p>
+          </div>
+          <a class="btn btn-green" href="/tracking-kit/#free-tool">Run Free Pixel &amp; GA4 Audit &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><strong>Triple S</strong> &middot; Founded by Aviel Bolatkhan &middot; Performance Marketing &amp; Analytics Engineering</div>
+      <div>50 RE2/JS-tested GTM &amp; GA4 regex recipes &middot; <a href="https://triples.agency/">triples.agency</a></div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      'use strict';
+      const searchInput = document.getElementById('recipe-search');
+      const countEl = document.getElementById('visible-count');
+      const cards = Array.from(document.querySelectorAll('.recipe-card'));
+      const catBtns = Array.from(document.querySelectorAll('.cat-btn'));
+      let activeCat = 'ALL';
+
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        let shown = 0;
+        cards.forEach((card) => {
+          const catOk = activeCat === 'ALL' || card.dataset.category === activeCat;
+          const qOk = !q || card.dataset.search.includes(q);
+          const visible = catOk && qOk;
+          card.style.display = visible ? '' : 'none';
+          if (visible) shown++;
+        });
+        countEl.textContent = 'Showing ' + shown + ' of ' + cards.length;
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      catBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          catBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCat = btn.dataset.cat;
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll('.copy-regex-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const msg = btn.parentElement.querySelector('.copy-msg');
+          const text = btn.dataset.regex;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+              msg.textContent = 'Copied!';
+              setTimeout(() => { msg.textContent = ''; }, 2000);
+            });
+          } else {
+            msg.textContent = 'Select & copy above';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

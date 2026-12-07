@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NFD63BGW');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Ad-Ops Micro-Tool Hub — Break-Even ROAS, UTM Builder &amp; Funnel Estimator | Triple S</title>
+<meta name="description" content="Three free, zero-signup calculators for paid media buyers: Break-Even ROAS &amp; Max CPA Calculator, Multi-Platform UTM Builder &amp; Validator (Google, Meta, TikTok), and Funnel Drop-Off &amp; Revenue Leak Estimator.">
+<link rel="canonical" href="https://triples.agency/adops-tools/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:title" content="Free Ad-Ops Micro-Tool Hub — ROAS, UTM &amp; Funnel Calculators | Triple S">
+<meta property="og:description" content="Calculate break-even ROAS and max CPA, build validated Google/Meta/TikTok UTM URLs, and model funnel conversion leaks in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://triples.agency/adops-tools/">
+<meta property="og:image" content="https://triples.agency/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Triple S">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Ad-Ops Micro-Tool Hub | Triple S">
+<meta name="twitter:description" content="Break-Even ROAS &amp; Max CPA Calculator, Multi-Platform UTM Builder &amp; Validator, and Funnel Drop-Off Estimator — 100% free, no signup.">
+<meta name="twitter:image" content="https://triples.agency/assets/og-image.jpg">
+<meta name="theme-color" content="#F6FAF7">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=11">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://triples.agency/adops-tools/#app",
+      "name": "Triple S Ad-Ops Micro-Tool Hub",
+      "url": "https://triples.agency/adops-tools/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "description": "Free client-side calculator suite for paid media buyers: Break-Even ROAS and Max CPA Calculator, Multi-Platform UTM Builder and Validator for Google, Meta, and TikTok Ads, and Funnel Drop-Off and Revenue Leak Estimator.",
+      "featureList": [
+        "Break-Even ROAS and Max CPA Calculator with variable fees, refunds, and target profit margin",
+        "Multi-Platform UTM Builder and Validator with Google Ads, Meta Ads, and TikTok Ads dynamic macros",
+        "Funnel Drop-Off and Revenue Leak Estimator with customizable conversion rate scenarios"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Triple S",
+        "url": "https://triples.agency/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://triples.agency/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free Ad-Ops Micro-Tool Hub",
+          "item": "https://triples.agency/adops-tools/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --ao-danger: #B91C1C;
+    --ao-danger-bg: #FEF2F2;
+    --ao-warn: #92400E;
+    --ao-warn-bg: #FFFBEB;
+    --ao-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  html, body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  .ao-hero {
+    padding: 56px 0 36px;
+  }
+  .ao-hero h1 {
+    font-size: clamp(2rem, 4.4vw, 3rem);
+    line-height: 1.08;
+    max-width: 22ch;
+    margin-top: 12px;
+    margin-bottom: 14px;
+  }
+  .ao-hero-sub {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--body);
+    max-width: 68ch;
+    margin-bottom: 24px;
+  }
+  .ao-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ao-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--navy);
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(14, 31, 23, 0.03);
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .ao-pill:hover {
+    border-color: var(--green);
+    color: var(--green-dark);
+  }
+  .ao-pill-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--bg-tint);
+    color: var(--green-dark);
+    font-family: var(--ao-mono);
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+
+  /* Tool Sections */
+  .ao-tool-section {
+    padding: 18px 0 26px;
+    scroll-margin-top: 92px;
+  }
+  .ao-tool-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .ao-tool-head {
+    padding: 22px 26px 18px;
+    background: linear-gradient(180deg, #FBFDFC 0%, #FFFFFF 100%);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .ao-tool-kicker {
+    font-family: var(--ao-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green-dark);
+    margin-bottom: 4px;
+  }
+  .ao-tool-head h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .ao-tool-head p {
+    font-size: 14.5px;
+    color: var(--dim);
+    max-width: 680px;
+    line-height: 1.55;
+  }
+  .ao-tool-body {
+    padding: 24px 26px 26px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* Form Controls */
+  .ao-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .ao-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .ao-field--full {
+    grid-column: 1 / -1;
+  }
+  .ao-field label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .ao-field small {
+    font-size: 12px;
+    color: var(--dim);
+    line-height: 1.45;
+  }
+  .ao-field input,
+  .ao-field select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #C9DBCF;
+    border-radius: var(--radius-sm);
+    background: #FBFDFB;
+    color: var(--navy);
+    font-family: var(--sans);
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+  .ao-field input:focus,
+  .ao-field select:focus {
+    outline: 2px solid var(--green);
+    outline-offset: 1px;
+    border-color: var(--green);
+    background: #FFFFFF;
+  }
+  .ao-preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--navy);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .preset-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  .ao-check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-top: 4px;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+  .ao-check-row input {
+    width: auto;
+    margin-top: 3px;
+    flex: none;
+  }
+
+  /* Results Panel */
+  .ao-result-panel {
+    background: #F8FBF9;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+  }
+  .ao-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .ao-kpi {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+    min-width: 0;
+  }
+  .ao-kpi--highlight {
+    background: var(--dark);
+    border-color: var(--dark);
+    color: #FFFFFF;
+  }
+  .ao-kpi-label {
+    font-family: var(--ao-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--dim);
+    margin-bottom: 5px;
+  }
+  .ao-kpi--highlight .ao-kpi-label {
+    color: #9BC0AB;
+  }
+  .ao-kpi-value {
+    font-family: var(--ao-mono);
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+  .ao-kpi--highlight .ao-kpi-value {
+    color: #4ADE80;
+  }
+  .ao-kpi-sub {
+    font-size: 12px;
+    color: var(--dim);
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+  .ao-kpi--highlight .ao-kpi-sub {
+    color: #D4E7DB;
+  }
+  .ao-url-box {
+    background: var(--dark);
+    color: #E2EFE7;
+    border-radius: 10px;
+    padding: 14px;
+    font-family: var(--ao-mono);
+    font-size: 12.5px;
+    line-height: 1.55;
+    word-break: break-all;
+    overflow-wrap: anywhere;
+    margin-bottom: 12px;
+    min-height: 68px;
+  }
+  .ao-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .ao-copy-status {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green-dark);
+  }
+  .alert {
+    padding: 11px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+    margin-top: 10px;
+  }
+  .alert-error {
+    background: var(--ao-danger-bg);
+    color: var(--ao-danger);
+    border: 1px solid #FECACA;
+  }
+  .alert-warn {
+    background: var(--ao-warn-bg);
+    color: var(--ao-warn);
+    border: 1px solid #FDE68A;
+  }
+  .alert-ok {
+    background: #ECFDF5;
+    color: #065F46;
+    border: 1px solid #A7F3D0;
+  }
+  .ao-summary-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13.5px;
+    margin-top: 12px;
+  }
+  .ao-summary-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 7px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .ao-summary-list li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .ao-summary-list strong {
+    font-family: var(--ao-mono);
+    color: var(--navy);
+    text-align: right;
+  }
+
+  /* Partner / Affiliate Stack */
+  .ao-partners-section {
+    padding: 32px 0 64px;
+  }
+  .ao-partners-head {
+    margin-bottom: 18px;
+  }
+  .ao-partners-head h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .ao-partners-head p {
+    font-size: 15px;
+    color: var(--dim);
+    max-width: 720px;
+    line-height: 1.55;
+  }
+  .ao-partner-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .ao-partner-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .ao-partner-tag {
+    display: inline-block;
+    font-family: var(--ao-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #9A7014;
+    background: #FEF9EC;
+    border: 1px solid #F3E2B3;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .ao-partner-card h3 {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  .ao-partner-card p {
+    font-size: 13.5px;
+    color: var(--body);
+    line-height: 1.55;
+  }
+
+  /* CleanTrack Cross-Sell Banner */
+  .ao-cleantrack-band {
+    background: var(--dark);
+    color: #EAF4EE;
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .ao-cleantrack-band h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  .ao-cleantrack-band p {
+    font-size: 14.5px;
+    color: #B4CEBF;
+    max-width: 640px;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 900px) {
+    .ao-tool-body {
+      grid-template-columns: 1fr;
+    }
+    .ao-partner-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .site-nav,
+    main,
+    footer,
+    .ao-hero,
+    .ao-tool-section,
+    .ao-partners-section {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .wrap {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding-left: 16px;
+      padding-right: 16px;
+      box-sizing: border-box;
+    }
+    .utility-inner,
+    .nav-inner,
+    .nav-links {
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      max-width: 100%;
+    }
+    .brand {
+      min-width: 0;
+    }
+    .btn-nav {
+      flex-shrink: 0;
+      padding: 0 12px;
+    }
+    .ao-hero {
+      padding: 36px 0 24px;
+    }
+    .ao-hero h1 {
+      font-size: clamp(1.85rem, 8vw, 2.35rem);
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+    .ao-pill {
+      width: 100%;
+      justify-content: flex-start;
+    }
+    .ao-form-grid,
+    .ao-kpi-grid {
+      grid-template-columns: 1fr;
+    }
+    .ao-tool-head,
+    .ao-tool-body,
+    .ao-result-panel,
+    .ao-cleantrack-band {
+      padding: 16px;
+    }
+    .ao-actions-row .btn,
+    .ao-partner-card .btn,
+    .ao-cleantrack-band .btn {
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+      white-space: normal;
+      line-height: 1.3;
+      padding: 12px 14px;
+    }
+    .ao-summary-list li {
+      flex-wrap: wrap;
+    }
+  }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NFD63BGW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  <div class="utility-bar">
+    <div class="wrap utility-inner">
+      <a class="utility-left" href="/tracking-kit/#free-tool">Free Pixel &amp; GA4 Audit Tool <strong>&rarr;</strong></a>
+      <div class="utility-right"><a href="https://calendly.com/triples-agency/30min" target="_blank" rel="noreferrer">Book a 30-min call</a></div>
+    </div>
+  </div>
+
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/" aria-label="Triple S home">
+        <div class="brand-mark" aria-hidden="true">S&#179;</div>
+        <div class="brand-copy">
+          <strong>Triple S</strong>
+          <span>Performance Marketing That Drives Profit</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#results">Results</a>
+        <div class="nav-drop">
+          <a class="nav-drop-link" href="/#services">Services</a>
+          <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="nav-services"><span class="sr-only">Show services</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+          <div class="nav-drop-panel" id="nav-services">
+            <a href="/google-ads-management/">Google Ads management</a>
+            <a href="/meta-ads-agency/">Meta Ads management</a>
+            <a href="/medspa-ads/">Ads for medspas</a>
+            <a href="/ads-audit/">48-hour ads audit</a>
+            <a href="/tracking-kit/">CleanTrack attribution kit</a>
+            <a href="/adops-tools/" aria-current="page">Free Ad-Ops tools</a>
+          </div>
+        </div>
+        <a href="/#process">Process</a>
+        <a href="/#about">About</a>
+        <a href="/for-agencies/">For agencies</a>
+      </nav>
+      <a class="btn btn-green btn-nav" href="/tracking-kit/#free-tool">Free Pixel Audit</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ao-hero">
+      <div class="wrap">
+        <div class="eyebrow">100% Free &middot; Client-Side &middot; No Signup</div>
+        <h1>Ad-Ops Calculators Built for Paid Media Buyers.</h1>
+        <p class="ao-hero-sub">We built these three lightweight browser tools at Triple S to speed up daily unit-economics checks, campaign UTM QA, and funnel bottleneck modeling across Google, Meta, and TikTok Ads. Everything runs locally in your browser.</p>
+        <div class="ao-pills">
+          <a class="ao-pill" href="#roas-calculator"><span class="ao-pill-num">1</span> Break-Even ROAS &amp; Max CPA</a>
+          <a class="ao-pill" href="#utm-builder"><span class="ao-pill-num">2</span> Multi-Platform UTM Builder</a>
+          <a class="ao-pill" href="#funnel-estimator"><span class="ao-pill-num">3</span> Funnel Drop-Off Estimator</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 1: Break-Even ROAS & Max CPA -->
+    <section id="roas-calculator" class="ao-tool-section">
+      <div class="wrap">
+        <div class="ao-tool-card">
+          <div class="ao-tool-head">
+            <div>
+              <div class="ao-tool-kicker">Tool 01 &middot; Unit Economics</div>
+              <h2>Break-Even ROAS &amp; Max CPA Calculator</h2>
+              <p>Factor in gross margin, payment/fulfillment fees, refunds, and your target net profit margin to find the exact ROAS floor and maximum allowable CPA before scaling.</p>
+            </div>
+          </div>
+          <div class="ao-tool-body">
+            <div class="ao-form-grid">
+              <div class="ao-field">
+                <label for="be-aov">Average Order Value ($)</label>
+                <input id="be-aov" type="number" min="0" step="1" value="120">
+              </div>
+              <div class="ao-field">
+                <label for="be-margin">Gross Margin (%)</label>
+                <input id="be-margin" type="number" min="0" max="100" step="0.5" value="65">
+              </div>
+              <div class="ao-field">
+                <label for="be-fee">Variable Fee / Shipping ($ per order)</label>
+                <input id="be-fee" type="number" min="0" step="0.5" value="6">
+              </div>
+              <div class="ao-field">
+                <label for="be-refund">Refund / Return Rate (%)</label>
+                <input id="be-refund" type="number" min="0" max="99.9" step="0.5" value="4">
+              </div>
+              <div class="ao-field ao-field--full">
+                <label for="be-target">Target Net Profit Margin (% of AOV, optional)</label>
+                <input id="be-target" type="number" min="0" max="99.9" step="0.5" value="15">
+                <small>Leave at 0% for pure break-even, or set a net margin goal to calculate your target ROAS and CPA.</small>
+              </div>
+            </div>
+
+            <div class="ao-result-panel" aria-live="polite">
+              <div class="ao-kpi-grid">
+                <div class="ao-kpi ao-kpi--highlight">
+                  <div class="ao-kpi-label">Break-Even ROAS</div>
+                  <div class="ao-kpi-value" id="out-be-roas">&mdash;</div>
+                  <div class="ao-kpi-sub">Minimum return to break even</div>
+                </div>
+                <div class="ao-kpi ao-kpi--highlight">
+                  <div class="ao-kpi-label">Max Allowable CPA</div>
+                  <div class="ao-kpi-value" id="out-be-cpa">&mdash;</div>
+                  <div class="ao-kpi-sub">Contribution margin per order</div>
+                </div>
+                <div class="ao-kpi">
+                  <div class="ao-kpi-label">Target ROAS</div>
+                  <div class="ao-kpi-value" id="out-target-roas">&mdash;</div>
+                  <div class="ao-kpi-sub">At target profit margin</div>
+                </div>
+                <div class="ao-kpi">
+                  <div class="ao-kpi-label">Target Max CPA</div>
+                  <div class="ao-kpi-value" id="out-target-cpa">&mdash;</div>
+                  <div class="ao-kpi-sub">Budget cap per acquisition</div>
+                </div>
+              </div>
+              <ul class="ao-summary-list">
+                <li><span>Net Revenue / Order (after refunds)</span><strong id="out-be-netrev">&mdash;</strong></li>
+                <li><span>Effective Contribution Margin</span><strong id="out-be-effmargin">&mdash;</strong></li>
+              </ul>
+              <div id="be-feedback"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 2: Multi-Platform UTM Builder & Validator -->
+    <section id="utm-builder" class="ao-tool-section">
+      <div class="wrap">
+        <div class="ao-tool-card">
+          <div class="ao-tool-head">
+            <div>
+              <div class="ao-tool-kicker">Tool 02 &middot; Campaign Hygiene</div>
+              <h2>Multi-Platform UTM Builder &amp; Validator</h2>
+              <p>Generate clean, URL-encoded tracking links for Google Ads, Meta Ads, and TikTok Ads with native dynamic macros preserved and automatic QA validation.</p>
+            </div>
+          </div>
+          <div class="ao-tool-body">
+            <div>
+              <div class="ao-preset-bar" role="group" aria-label="Ad platform presets">
+                <button type="button" class="preset-btn active" data-preset="google">Google Ads</button>
+                <button type="button" class="preset-btn" data-preset="meta">Meta Ads</button>
+                <button type="button" class="preset-btn" data-preset="tiktok">TikTok Ads</button>
+                <button type="button" class="preset-btn" data-preset="custom">Custom</button>
+              </div>
+              <div class="ao-form-grid">
+                <div class="ao-field ao-field--full">
+                  <label for="utm-url">Destination URL</label>
+                  <input id="utm-url" type="url" value="https://triples.agency/tracking-kit/">
+                </div>
+                <div class="ao-field">
+                  <label for="utm-source">utm_source *</label>
+                  <input id="utm-source" type="text" value="google">
+                </div>
+                <div class="ao-field">
+                  <label for="utm-medium">utm_medium *</label>
+                  <input id="utm-medium" type="text" value="cpc">
+                </div>
+                <div class="ao-field ao-field--full">
+                  <label for="utm-campaign">utm_campaign *</label>
+                  <input id="utm-campaign" type="text" value="{campaignid}">
+                </div>
+                <div class="ao-field">
+                  <label for="utm-content">utm_content</label>
+                  <input id="utm-content" type="text" value="{creative}">
+                </div>
+                <div class="ao-field">
+                  <label for="utm-term">utm_term</label>
+                  <input id="utm-term" type="text" value="{keyword}">
+                </div>
+                <div class="ao-field ao-field--full">
+                  <label class="ao-check-row">
+                    <input id="utm-normalize" type="checkbox" checked>
+                    <span>Auto-lowercase static values &amp; replace spaces with underscores (preserves platform macros)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="ao-result-panel" aria-live="polite">
+              <div class="ao-kpi-label" style="margin-bottom:8px;">Validated Tracking URL</div>
+              <div class="ao-url-box" id="utm-output"></div>
+              <div class="ao-actions-row">
+                <button type="button" class="btn btn-green" id="utm-copy-btn">Copy Tracking URL</button>
+                <span class="ao-copy-status" id="utm-copy-status"></span>
+              </div>
+              <div id="utm-feedback"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 3: Funnel Drop-Off & Revenue Leak Estimator -->
+    <section id="funnel-estimator" class="ao-tool-section">
+      <div class="wrap">
+        <div class="ao-tool-card">
+          <div class="ao-tool-head">
+            <div>
+              <div class="ao-tool-kicker">Tool 03 &middot; Conversion Modeling</div>
+              <h2>Funnel Drop-Off &amp; Revenue Leak Estimator</h2>
+              <p>Model where paid clicks drop off between your landing page and checkout, then test custom conversion rate scenarios using your own funnel numbers.</p>
+            </div>
+          </div>
+          <div class="ao-tool-body">
+            <div class="ao-form-grid">
+              <div class="ao-field">
+                <label for="fn-spend">Monthly Ad Spend ($)</label>
+                <input id="fn-spend" type="number" min="0" step="100" value="5000">
+              </div>
+              <div class="ao-field">
+                <label for="fn-cpc">Average CPC ($)</label>
+                <input id="fn-cpc" type="number" min="0.01" step="0.1" value="2.50">
+              </div>
+              <div class="ao-field">
+                <label for="fn-lp">Landing Page &rarr; Lead / Cart (%)</label>
+                <input id="fn-lp" type="number" min="0" max="100" step="0.5" value="8">
+              </div>
+              <div class="ao-field">
+                <label for="fn-close">Lead / Cart &rarr; Purchase (%)</label>
+                <input id="fn-close" type="number" min="0" max="100" step="0.5" value="25">
+              </div>
+              <div class="ao-field ao-field--full">
+                <label for="fn-aov">Average Order Value ($)</label>
+                <input id="fn-aov" type="number" min="0" step="5" value="200">
+              </div>
+              <div class="ao-field">
+                <label for="fn-target-lp">What-If Landing Page Rate (%)</label>
+                <input id="fn-target-lp" type="number" min="0" max="100" step="0.5" value="10">
+              </div>
+              <div class="ao-field">
+                <label for="fn-target-close">What-If Checkout / Close Rate (%)</label>
+                <input id="fn-target-close" type="number" min="0" max="100" step="0.5" value="25">
+              </div>
+            </div>
+
+            <div class="ao-result-panel" aria-live="polite">
+              <div class="ao-kpi-grid">
+                <div class="ao-kpi ao-kpi--highlight">
+                  <div class="ao-kpi-label">Current ROAS</div>
+                  <div class="ao-kpi-value" id="out-fn-roas">&mdash;</div>
+                  <div class="ao-kpi-sub" id="out-fn-cpa">CPA: &mdash;</div>
+                </div>
+                <div class="ao-kpi ao-kpi--highlight">
+                  <div class="ao-kpi-label">Scenario Revenue Lift</div>
+                  <div class="ao-kpi-value" id="out-fn-lift">&mdash;</div>
+                  <div class="ao-kpi-sub" id="out-fn-proj-roas">Projected ROAS: &mdash;</div>
+                </div>
+              </div>
+              <ul class="ao-summary-list">
+                <li><span>Estimated Clicks</span><strong id="out-fn-clicks">&mdash;</strong></li>
+                <li><span>Leads / Checkouts Started</span><strong id="out-fn-leads">&mdash;</strong></li>
+                <li><span>Estimated Purchases</span><strong id="out-fn-sales">&mdash;</strong></li>
+                <li><span>Current Revenue</span><strong id="out-fn-rev">&mdash;</strong></li>
+                <li><span>Largest Drop-Off Stage</span><strong id="out-fn-bottleneck">&mdash;</strong></li>
+              </ul>
+              <div id="fn-feedback"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recurring SaaS Affiliate Partner Slots & CleanTrack Cross-Link -->
+    <section class="ao-partners-section" aria-label="Recommended Ad-Ops Stack">
+      <div class="wrap">
+        <div class="ao-partners-head">
+          <h2>Recommended Paid Media &amp; Analytics Stack</h2>
+          <p>Tools we pair with clean unit economics and UTM hygiene. Partner slots below are clearly marked for recurring SaaS referral links.</p>
+        </div>
+        <div class="ao-partner-grid">
+          <div class="ao-partner-card" data-affiliate-slot="server-side-tracking">
+            <div>
+              <span class="ao-partner-tag">Affiliate Partner Slot &middot; Tracking</span>
+              <h3>Server-Side GTM &amp; CAPI Hosting</h3>
+              <p>Managed server-side Google Tag Manager container hosting for reliable Meta Conversions API and GA4 event delivery.</p>
+            </div>
+            <a class="btn btn-outline-dark" href="#affiliate-slot-server-side" rel="sponsored noopener">Configure Partner Link &rarr;</a>
+          </div>
+          <div class="ao-partner-card" data-affiliate-slot="landing-page-cro">
+            <div>
+              <span class="ao-partner-tag">Affiliate Partner Slot &middot; CRO</span>
+              <h3>Landing Page &amp; A/B Testing Builder</h3>
+              <p>Fast landing page testing software to address high Landing Page &rarr; Lead drop-off identified in Tool 03.</p>
+            </div>
+            <a class="btn btn-outline-dark" href="#affiliate-slot-cro" rel="sponsored noopener">Configure Partner Link &rarr;</a>
+          </div>
+          <div class="ao-partner-card" data-affiliate-slot="reporting-automation">
+            <div>
+              <span class="ao-partner-tag">Affiliate Partner Slot &middot; Reporting</span>
+              <h3>Automated Ad Reporting &amp; Connectors</h3>
+              <p>Pull Google, Meta, and TikTok spend alongside clean UTM performance into Looker Studio or BigQuery automatically.</p>
+            </div>
+            <a class="btn btn-outline-dark" href="#affiliate-slot-reporting" rel="sponsored noopener">Configure Partner Link &rarr;</a>
+          </div>
+        </div>
+
+        <div class="ao-cleantrack-band">
+          <div>
+            <h3>Are duplicate page_views or missing Meta event_id keys skewing your ROAS?</h3>
+            <p>Run our free 10-second Chrome DevTools audit script on your live site &mdash; or import our production GTM container and UUIDv4 deduplication helper in 15 minutes.</p>
+          </div>
+          <a class="btn btn-green" href="/tracking-kit/#free-tool">Open Free Pixel &amp; GA4 Audit Tool &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <div class="footer-brand"><span>S</span>&#179;</div>
+        <div class="footer-note">Triple S &middot; Founded 2022 &middot; Founded by Aviel Bolatkhan.</div>
+        <p class="footer-op">Operated by Bolatkhan LLC, Almaty, Kazakhstan &middot; Working US &amp; EU hours<br><a href="mailto:hello@triples.agency">hello@triples.agency</a> &middot; <a href="https://www.linkedin.com/company/triple-s-agency" target="_blank" rel="noreferrer">LinkedIn</a></p>
+      </div>
+      <div class="footer-mini" aria-label="Mini stats">
+        <div class="footer-stat"><span class="value">65&ndash;78%</span><span class="label">lower CPL, one DTC account, 8 months</span></div>
+        <div class="footer-stat"><span class="value">90%</span><span class="label">largest CPL cut, EV case</span></div>
+        <div class="footer-stat"><span class="value">4 regions</span><span class="label">US, EU, Asia, Gulf</span></div>
+      </div>
+      <div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/ads-audit/">Ads audit</a>
+          <a href="/tracking-kit/">CleanTrack kit</a>
+          <a href="/case-studies/">Case studies</a>
+          <a href="/privacy.html">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./calc.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const calc = window.AdOpsCalc;
+      if (!calc) return;
+
+      const fmtMoney = (n) => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const fmtNum = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 1 });
+
+      /* --- Tool 1: Break-Even ROAS --- */
+      const beIds = ['be-aov', 'be-margin', 'be-fee', 'be-refund', 'be-target'];
+      function renderBreakEven() {
+        const res = calc.calculateBreakEven({
+          aov: document.getElementById('be-aov').value,
+          grossMarginPct: document.getElementById('be-margin').value,
+          variableFee: document.getElementById('be-fee').value,
+          refundRatePct: document.getElementById('be-refund').value,
+          targetProfitPct: document.getElementById('be-target').value,
+        });
+        const fb = document.getElementById('be-feedback');
+        if (!res.valid) {
+          ['out-be-roas', 'out-be-cpa', 'out-target-roas', 'out-target-cpa', 'out-be-netrev', 'out-be-effmargin'].forEach(
+            (id) => (document.getElementById(id).textContent = '—')
+          );
+          fb.innerHTML = '<div class="alert alert-error">' + res.error + '</div>';
+          return;
+        }
+        document.getElementById('out-be-roas').textContent = res.breakEvenRoas.toFixed(2) + 'x';
+        document.getElementById('out-be-cpa').textContent = fmtMoney(res.maxCpa);
+        document.getElementById('out-target-roas').textContent = res.targetRoas !== null ? res.targetRoas.toFixed(2) + 'x' : '—';
+        document.getElementById('out-target-cpa').textContent = res.targetMaxCpa !== null ? fmtMoney(res.targetMaxCpa) : '—';
+        document.getElementById('out-be-netrev').textContent = fmtMoney(res.netRevenuePerOrder);
+        document.getElementById('out-be-effmargin').textContent = res.effectiveMarginPct.toFixed(2) + '%';
+        fb.innerHTML = res.targetWarning ? '<div class="alert alert-warn">' + res.targetWarning + '</div>' : '';
+      }
+      beIds.forEach((id) => document.getElementById(id).addEventListener('input', renderBreakEven));
+
+      /* --- Tool 2: UTM Builder --- */
+      const utmIds = ['utm-url', 'utm-source', 'utm-medium', 'utm-campaign', 'utm-content', 'utm-term', 'utm-normalize'];
+      let latestUtmUrl = '';
+
+      function renderUtm() {
+        const res = calc.buildAndValidateUtm({
+          baseUrl: document.getElementById('utm-url').value,
+          utm_source: document.getElementById('utm-source').value,
+          utm_medium: document.getElementById('utm-medium').value,
+          utm_campaign: document.getElementById('utm-campaign').value,
+          utm_content: document.getElementById('utm-content').value,
+          utm_term: document.getElementById('utm-term').value,
+          normalizeCase: document.getElementById('utm-normalize').checked,
+        });
+        const out = document.getElementById('utm-output');
+        const fb = document.getElementById('utm-feedback');
+        latestUtmUrl = res.finalUrl || '';
+        out.textContent = res.valid ? res.finalUrl : 'Fix the validation errors below to generate your URL.';
+
+        const blocks = [];
+        res.errors.forEach((e) => blocks.push('<div class="alert alert-error">' + e + '</div>'));
+        res.warnings.forEach((w) => blocks.push('<div class="alert alert-warn">' + w + '</div>'));
+        if (res.valid && res.warnings.length === 0) {
+          blocks.push('<div class="alert alert-ok">Valid tracking URL — clean parameters and encoding verified.</div>');
+        }
+        fb.innerHTML = blocks.join('');
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const p = calc.PLATFORM_PRESETS[btn.dataset.preset];
+          if (!p) return;
+          document.getElementById('utm-source').value = p.utm_source;
+          document.getElementById('utm-medium').value = p.utm_medium;
+          document.getElementById('utm-campaign').value = p.utm_campaign;
+          document.getElementById('utm-content').value = p.utm_content;
+          document.getElementById('utm-term').value = p.utm_term;
+          renderUtm();
+        });
+      });
+
+      document.getElementById('utm-copy-btn').addEventListener('click', function () {
+        const status = document.getElementById('utm-copy-status');
+        if (!latestUtmUrl) {
+          status.textContent = 'Nothing to copy yet.';
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(latestUtmUrl).then(function () {
+            status.textContent = 'Copied to clipboard.';
+            setTimeout(function () { status.textContent = ''; }, 2500);
+          }).catch(function () {
+            status.textContent = 'Clipboard blocked — select and copy manually.';
+          });
+        } else {
+          status.textContent = 'Select and copy the URL box above.';
+        }
+      });
+
+      utmIds.forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', renderUtm);
+      });
+
+      /* --- Tool 3: Funnel Leak Estimator --- */
+      const fnIds = ['fn-spend', 'fn-cpc', 'fn-lp', 'fn-close', 'fn-aov', 'fn-target-lp', 'fn-target-close'];
+      function renderFunnel() {
+        const res = calc.estimateFunnelLeak({
+          adSpend: document.getElementById('fn-spend').value,
+          cpc: document.getElementById('fn-cpc').value,
+          lpToLeadPct: document.getElementById('fn-lp').value,
+          leadToSalePct: document.getElementById('fn-close').value,
+          aov: document.getElementById('fn-aov').value,
+          targetLpPct: document.getElementById('fn-target-lp').value,
+          targetClosePct: document.getElementById('fn-target-close').value,
+        });
+        const fb = document.getElementById('fn-feedback');
+        if (!res.valid) {
+          ['out-fn-roas', 'out-fn-lift', 'out-fn-clicks', 'out-fn-leads', 'out-fn-sales', 'out-fn-rev', 'out-fn-bottleneck'].forEach(
+            (id) => (document.getElementById(id).textContent = '—')
+          );
+          document.getElementById('out-fn-cpa').textContent = 'CPA: —';
+          document.getElementById('out-fn-proj-roas').textContent = 'Projected ROAS: —';
+          fb.innerHTML = '<div class="alert alert-error">' + res.error + '</div>';
+          return;
+        }
+        document.getElementById('out-fn-roas').textContent = res.currentRoas.toFixed(2) + 'x';
+        document.getElementById('out-fn-cpa').textContent = 'CPA: ' + (res.currentCpa !== null ? fmtMoney(res.currentCpa) : 'N/A');
+        const liftPrefix = res.incrementalRevenue >= 0 ? '+' : '';
+        document.getElementById('out-fn-lift').textContent = liftPrefix + fmtMoney(res.incrementalRevenue);
+        document.getElementById('out-fn-proj-roas').textContent = 'Projected ROAS: ' + res.projectedRoas.toFixed(2) + 'x';
+        document.getElementById('out-fn-clicks').textContent = fmtNum(res.clicks);
+        document.getElementById('out-fn-leads').textContent = fmtNum(res.leads);
+        document.getElementById('out-fn-sales').textContent = fmtNum(res.sales);
+        document.getElementById('out-fn-rev').textContent = fmtMoney(res.revenue);
+        document.getElementById('out-fn-bottleneck').textContent = res.primaryBottleneck;
+        fb.innerHTML = '';
+      }
+      fnIds.forEach((id) => document.getElementById(id).addEventListener('input', renderFunnel));
+
+      renderBreakEven();
+      renderUtm();
+      renderFunnel();
+    })();
+  </script>
+  <script src="/assets/nav.js?v=1" defer></script>
+</body>
+</html>
