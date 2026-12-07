@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NFD63BGW');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GridLogic Daily — Free 6x6 Daily Binary Logic Puzzle</title>
+<meta name="description" content="Play GridLogic Daily: a fast, zero-signup 6x6 daily binary logic puzzle with deterministic UTC daily seeds, unlimited practice mode, and 1-click emoji grid sharing.">
+<meta property="og:title" content="GridLogic Daily — 6x6 Daily Logic Puzzle">
+<meta property="og:description" content="Fill the 6x6 grid with 3 Emerald and 3 Gold per row and column. No 3 in a row. New daily puzzle every UTC midnight.">
+<link rel="canonical" href="https://triples.agency/gridlogic/">
+<meta property="og:url" content="https://triples.agency/gridlogic/">
+<meta property="og:image" content="https://triples.agency/assets/og-image.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0A1711">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/gridlogic/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "GridLogic Daily",
+  "url": "https://triples.agency/gridlogic/",
+  "genre": ["Puzzle", "Logic"],
+  "playMode": "SinglePlayer",
+  "applicationCategory": "Game",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NFD63BGW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">GL</div>
+        <div>
+          <h1>GridLogic Daily</h1>
+          <span id="puzzle-subtitle">UTC Daily Puzzle</span>
+        </div>
+      </div>
+      <div class="mode-switch" role="tablist" aria-label="Game mode">
+        <button type="button" class="mode-btn active" id="mode-daily" role="tab" aria-selected="true">Daily</button>
+        <button type="button" class="mode-btn" id="mode-practice" role="tab" aria-selected="false">Practice</button>
+      </div>
+    </header>
+
+    <section class="stats-bar" aria-label="Game stats">
+      <div class="stat-pill">
+        <div class="stat-label">Time</div>
+        <div class="stat-val" id="stat-time">00:00</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">Streak</div>
+        <div class="stat-val" id="stat-streak">0</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">Solved</div>
+        <div class="stat-val" id="stat-solved">0</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">Best</div>
+        <div class="stat-val" id="stat-best">—</div>
+      </div>
+    </section>
+
+    <section class="rules-box" aria-label="How to play">
+      <strong>Rules:</strong> Place <span class="sym-e">● Emerald</span> or <span class="sym-g">◆ Gold</span> in every cell.
+      <strong>No 3 identical symbols in a row</strong>, exactly <strong>3 of each</strong> per row &amp; column, and <strong>no identical rows or columns</strong>.
+    </section>
+
+    <section class="board-card">
+      <div class="grid" id="grid" role="grid" aria-label="6 by 6 logic grid"></div>
+      <div class="status-banner" id="status-banner" role="status" aria-live="polite">
+        Tap a cell (or use arrows + Space) to place ● or ◆. Locked clues have a corner dot.
+      </div>
+      <div class="controls">
+        <button type="button" class="btn" id="btn-undo">Undo</button>
+        <button type="button" class="btn" id="btn-hint">Hint</button>
+        <button type="button" class="btn" id="btn-reset">Reset</button>
+        <button type="button" class="btn" id="btn-new" hidden>New Puzzle</button>
+        <button type="button" class="btn btn-primary" id="btn-share">Share Grid</button>
+      </div>
+      <div class="kbd-hint">Keys: Arrows move · Space cycle · 1 = ● · 2 = ◆ · Backspace clear · Z undo · H hint</div>
+    </section>
+
+    <aside class="ad-slot" data-ad-slot="bottom-banner" aria-label="Sponsor slot">
+      <div>
+        <div class="ad-slot-label">Sponsor / Ad Slot</div>
+        <div class="ad-slot-copy">Built by Triple S — clean zero-tracking web games &amp; free browser tools.</div>
+      </div>
+      <a href="https://triples.agency/adops-tools/" target="_blank" rel="noopener">Explore Free Tools &rarr;</a>
+    </aside>
+  </main>
+
+  <script src="/gridlogic/game.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const GL = window.GridLogic;
+      if (!GL) return;
+
+      const store = GL.createSafeStorage(window.localStorage);
+      const STATS_KEY = 'gridlogic_stats_v1';
+      let stats = store.get(STATS_KEY, { streak: 0, solved: 0, bestSec: null, lastDailyWon: null });
+
+      let mode = 'daily';
+      let dateKey = GL.getUtcDateKey();
+      let practiceCounter = 1;
+      let puzzle = null;
+      let undoStack = [];
+      let selected = { r: 0, c: 0 };
+      let hintsUsed = 0;
+      let elapsedSec = 0;
+      let timerId = null;
+      let hasWon = false;
+
+      const gridEl = document.getElementById('grid');
+      const statusEl = document.getElementById('status-banner');
+      const subtitleEl = document.getElementById('puzzle-subtitle');
+      const timeEl = document.getElementById('stat-time');
+      const streakEl = document.getElementById('stat-streak');
+      const solvedEl = document.getElementById('stat-solved');
+      const bestEl = document.getElementById('stat-best');
+      const btnNew = document.getElementById('btn-new');
+
+      function stopTimer() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        timerId = setInterval(function () {
+          if (!hasWon) {
+            elapsedSec++;
+            timeEl.textContent = GL.formatTime(elapsedSec);
+          }
+        }, 1000);
+      }
+
+      function renderStats() {
+        timeEl.textContent = GL.formatTime(elapsedSec);
+        streakEl.textContent = String(stats.streak || 0);
+        solvedEl.textContent = String(stats.solved || 0);
+        bestEl.textContent = stats.bestSec === null ? '—' : GL.formatTime(stats.bestSec);
+      }
+
+      function recordWin() {
+        if (hasWon) return;
+        hasWon = true;
+        stopTimer();
+        stats.solved = (stats.solved || 0) + 1;
+        if (stats.bestSec === null || elapsedSec < stats.bestSec) {
+          stats.bestSec = elapsedSec;
+        }
+        if (mode === 'daily' && stats.lastDailyWon !== dateKey) {
+          const yesterday = GL.getUtcDateKey(Date.now() - 86400000);
+          stats.streak = stats.lastDailyWon === yesterday ? (stats.streak || 0) + 1 : 1;
+          stats.lastDailyWon = dateKey;
+        }
+        store.set(STATS_KEY, stats);
+        renderStats();
+      }
+
+      function renderBoard() {
+        const validation = GL.validateBoard(puzzle.board);
+        const badSet = new Set(validation.badCells);
+        gridEl.innerHTML = '';
+
+        for (let r = 0; r < GL.SIZE; r++) {
+          for (let c = 0; c < GL.SIZE; c++) {
+            const v = puzzle.board[r][c];
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cell';
+            btn.setAttribute('role', 'gridcell');
+            btn.dataset.r = String(r);
+            btn.dataset.c = String(c);
+
+            if (v === GL.EMERALD) {
+              btn.classList.add('emerald');
+              btn.textContent = '●';
+              btn.setAttribute('aria-label', 'Row ' + (r + 1) + ' Col ' + (c + 1) + ' Emerald');
+            } else if (v === GL.GOLD) {
+              btn.classList.add('gold');
+              btn.textContent = '◆';
+              btn.setAttribute('aria-label', 'Row ' + (r + 1) + ' Col ' + (c + 1) + ' Gold');
+            } else {
+              btn.setAttribute('aria-label', 'Row ' + (r + 1) + ' Col ' + (c + 1) + ' Empty');
+            }
+
+            if (puzzle.locked[r][c]) btn.classList.add('locked');
+            if (badSet.has(r + ',' + c)) btn.classList.add('invalid');
+            if (selected.r === r && selected.c === c) btn.classList.add('selected');
+
+            btn.addEventListener('click', function () {
+              selected = { r: r, c: c };
+              if (!puzzle.locked[r][c] && !hasWon) {
+                const nextVal = v === GL.EMPTY ? GL.EMERALD : v === GL.EMERALD ? GL.GOLD : GL.EMPTY;
+                makeMove(r, c, nextVal);
+              } else {
+                renderBoard();
+              }
+            });
+
+            btn.addEventListener('contextmenu', function (e) {
+              e.preventDefault();
+              selected = { r: r, c: c };
+              if (!puzzle.locked[r][c] && !hasWon) {
+                const prevVal = v === GL.EMPTY ? GL.GOLD : v === GL.GOLD ? GL.EMERALD : GL.EMPTY;
+                makeMove(r, c, prevVal);
+              }
+            });
+
+            gridEl.appendChild(btn);
+          }
+        }
+
+        statusEl.className = 'status-banner';
+        if (validation.won) {
+          recordWin();
+          statusEl.classList.add('win');
+          statusEl.textContent = 'Solved in ' + GL.formatTime(elapsedSec) + '! Tap "Share Grid" to copy your emoji result.';
+        } else if (!validation.valid) {
+          statusEl.classList.add('error');
+          statusEl.textContent = validation.violations[0];
+        } else {
+          statusEl.textContent = validation.filled + ' / ' + validation.total + ' cells filled · ' + puzzle.clues + ' starting clues';
+        }
+      }
+
+      function makeMove(r, c, val) {
+        const res = GL.applyMove(puzzle, r, c, val);
+        if (res.ok && res.prev !== res.next) {
+          undoStack.push({ r: r, c: c, prev: res.prev });
+        }
+        renderBoard();
+      }
+
+      function loadPuzzle(newMode) {
+        mode = newMode;
+        hasWon = false;
+        hintsUsed = 0;
+        elapsedSec = 0;
+        undoStack = [];
+        selected = { r: 0, c: 0 };
+
+        if (mode === 'daily') {
+          dateKey = GL.getUtcDateKey();
+          puzzle = GL.generatePuzzle(dateKey, 14);
+          subtitleEl.textContent = 'UTC Daily #' + dateKey;
+          btnNew.hidden = true;
+        } else {
+          const seed = 'practice-' + Date.now() + '-' + practiceCounter++;
+          puzzle = GL.generatePuzzle(seed, 13);
+          subtitleEl.textContent = 'Unlimited Practice #' + (practiceCounter - 1);
+          btnNew.hidden = false;
+        }
+
+        document.getElementById('mode-daily').classList.toggle('active', mode === 'daily');
+        document.getElementById('mode-practice').classList.toggle('active', mode === 'practice');
+        document.getElementById('mode-daily').setAttribute('aria-selected', String(mode === 'daily'));
+        document.getElementById('mode-practice').setAttribute('aria-selected', String(mode === 'practice'));
+
+        renderStats();
+        renderBoard();
+        startTimer();
+      }
+
+      document.getElementById('mode-daily').addEventListener('click', function () { loadPuzzle('daily'); });
+      document.getElementById('mode-practice').addEventListener('click', function () { loadPuzzle('practice'); });
+      btnNew.addEventListener('click', function () { loadPuzzle('practice'); });
+
+      document.getElementById('btn-undo').addEventListener('click', function () {
+        if (!undoStack.length || hasWon) return;
+        const last = undoStack.pop();
+        GL.applyMove(puzzle, last.r, last.c, last.prev);
+        renderBoard();
+      });
+
+      document.getElementById('btn-hint').addEventListener('click', function () {
+        if (hasWon) return;
+        for (let r = 0; r < GL.SIZE; r++) {
+          for (let c = 0; c < GL.SIZE; c++) {
+            if (!puzzle.locked[r][c] && puzzle.board[r][c] !== puzzle.solution[r][c]) {
+              hintsUsed++;
+              selected = { r: r, c: c };
+              makeMove(r, c, puzzle.solution[r][c]);
+              return;
+            }
+          }
+        }
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', function () {
+        hasWon = false;
+        undoStack = [];
+        for (let r = 0; r < GL.SIZE; r++) {
+          for (let c = 0; c < GL.SIZE; c++) {
+            if (!puzzle.locked[r][c]) puzzle.board[r][c] = GL.EMPTY;
+          }
+        }
+        renderBoard();
+      });
+
+      document.getElementById('btn-share').addEventListener('click', function () {
+        const text = GL.formatShareText({
+          mode: mode,
+          dateKey: dateKey,
+          elapsedSec: elapsedSec,
+          hintsUsed: hintsUsed,
+          streak: stats.streak || 0,
+          board: puzzle.board,
+        });
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            statusEl.className = 'status-banner win';
+            statusEl.textContent = 'Copied emoji grid to clipboard!';
+          });
+        } else {
+          statusEl.textContent = text;
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'ArrowUp') { e.preventDefault(); selected.r = (selected.r + GL.SIZE - 1) % GL.SIZE; renderBoard(); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); selected.r = (selected.r + 1) % GL.SIZE; renderBoard(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); selected.c = (selected.c + GL.SIZE - 1) % GL.SIZE; renderBoard(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); selected.c = (selected.c + 1) % GL.SIZE; renderBoard(); }
+        else if (e.key === ' ' && !hasWon) {
+          e.preventDefault();
+          const cur = puzzle.board[selected.r][selected.c];
+          const nextVal = cur === GL.EMPTY ? GL.EMERALD : cur === GL.EMERALD ? GL.GOLD : GL.EMPTY;
+          makeMove(selected.r, selected.c, nextVal);
+        } else if ((e.key === '1' || e.key.toLowerCase() === 'e') && !hasWon) {
+          makeMove(selected.r, selected.c, GL.EMERALD);
+        } else if ((e.key === '2' || e.key.toLowerCase() === 'g') && !hasWon) {
+          makeMove(selected.r, selected.c, GL.GOLD);
+        } else if ((e.key === 'Backspace' || e.key === '0') && !hasWon) {
+          makeMove(selected.r, selected.c, GL.EMPTY);
+        } else if (e.key.toLowerCase() === 'z') {
+          document.getElementById('btn-undo').click();
+        } else if (e.key.toLowerCase() === 'h') {
+          document.getElementById('btn-hint').click();
+        }
+      });
+
+      loadPuzzle('daily');
+    })();
+  </script>
+</body>
+</html>
