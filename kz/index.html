@@ -740,6 +740,39 @@
       font-size: 20px;
     }
 
+    .mobile-sticky-cta {
+      display: none;
+    }
+
+    /* Quick Qualification Form */
+    .qual-form {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .qual-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .qual-input, .qual-select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(11, 12, 16, 0.85);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .qual-input::placeholder { color: var(--muted); }
+    .qual-status {
+      font-size: 13px;
+      color: var(--emerald);
+      min-height: 18px;
+    }
+
     @media (max-width: 1024px) {
       .hero-grid { grid-template-columns: 1fr; }
       .phones { height: 460px; max-width: 480px; margin: 0 auto; }
@@ -749,20 +782,43 @@
       .contact-box { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
-      section { padding: 64px 0; }
-      .hero { overflow-x: hidden; }
+      section { padding: 52px 0; }
+      .hero { padding: 24px 0 40px; overflow-x: hidden; }
+      .hero h1 { font-size: clamp(26px, 7.2vw, 34px); line-height: 1.12; margin-bottom: 14px; }
+      .hero-sub { font-size: 15px; margin-bottom: 20px; }
+      .hero-ctas { flex-direction: column; gap: 10px; margin-bottom: 16px; }
+      .hero-ctas .btn { width: 100%; min-height: 48px; justify-content: center; }
+      .utility-cta span { display: none; }
       .utility-bar .lang-switch { display: none; }
       .nav-links { display: none; }
       .nav-actions .btn-primary { display: none; }
+      .qual-row { grid-template-columns: 1fr; }
       .dash-grid { grid-template-columns: 1fr; }
       .dash-card.wide { grid-column: span 1; }
       .creatives-grid, .pricing-grid { grid-template-columns: 1fr; }
       .creative-card.landscape { grid-column: span 1; }
       .founder-card { grid-template-columns: 1fr; padding: 24px; }
       .founder-img { width: 140px; height: 140px; }
-      .phones { height: 370px; max-width: 100%; overflow: hidden; }
-      .phone { width: 162px; }
-      .contact-box { padding: 28px 22px; }
+      .phones { height: 310px; max-width: 100%; overflow: hidden; }
+      .phone { width: 150px; }
+      .contact-box { padding: 24px 18px; }
+      footer { padding-bottom: 84px; }
+      .mobile-sticky-cta {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 90;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(11, 12, 16, 0.94);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--line);
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .mobile-sticky-cta .btn { flex: 1; min-height: 44px; justify-content: center; font-size: 14px; }
     }
   </style>
 </head>
@@ -772,9 +828,9 @@
   <div class="utility-bar">
     <div class="wrap utility-inner">
       <div class="utility-cta">
-        <strong data-i18n="util_badge">Бесплатный аудит</strong>
-        <span data-i18n="util_text">5-минутный видео-разбор вашей рекламы и посадочной за 24 часа</span>
-        <a href="#contact" data-i18n="util_link">Запросить разбор →</a>
+        <strong data-i18n="util_badge">Оценка проекта</strong>
+        <span data-i18n="util_text">Расчёт бюджета и идеи по моушн-креативам под вашу нишу за 24 часа</span>
+        <a href="#contact" data-i18n="util_link">Получить расчёт →</a>
       </div>
       <div class="lang-switch" role="group" aria-label="Language switcher">
         <button type="button" class="lang-btn" data-lang="ru" aria-pressed="true">RU</button>
@@ -815,13 +871,13 @@
         <h1 data-i18n="hero_title">Моушн-креативы, быстрые сайты и реклама с ценой лида от $0.18</h1>
         <p class="hero-sub" data-i18n="hero_sub">Собираем связку целиком: моушн-ролики Reels/TikTok, быстрый лендинг на коде без абонплаты Tilda, сквозную аналитику и запуск рекламы в Google, Meta и TikTok.</p>
         <div class="hero-ctas">
-          <a href="#contact" class="btn btn-emerald" data-i18n="hero_cta_audit">Получить 5-мин видео-аудит</a>
+          <a href="#contact" class="btn btn-emerald" data-i18n="hero_cta_audit">Получить расчёт и разбор</a>
           <a href="https://calendly.com/triples-agency/30min" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="hero_cta_call">Забронировать созвон</a>
         </div>
         <div class="hero-contacts">
           <a href="mailto:hello@triples.agency">hello@triples.agency</a>
           <span>·</span>
-          <a href="mailto:abzal.bolatkhan.01@gmail.com">abzal.bolatkhan.01@gmail.com</a>
+          <span>Kaspi Pay / ИП / АВР</span>
         </div>
         <div class="trust-strip">
           <span class="trust-pill"><span class="trust-dot"></span><span data-i18n="trust_kaspi">Kaspi Pay · Kaspi QR</span></span>
@@ -1276,22 +1332,36 @@
     <div class="wrap">
       <div class="contact-box">
         <div>
-          <span class="section-tag" data-i18n="ct_tag">Бесплатный старт</span>
-          <h2 data-i18n="ct_title">Запросите 5-минутный видео-аудит или обсудите проект</h2>
-          <p data-i18n="ct_sub">Пришлите ссылку на ваш сайт или Instagram-аккаунт. За 24 часа запишем разбор с идеями по креативам и расчётом бюджета.</p>
+          <span class="section-tag" data-i18n="ct_tag">Расчёт запуска</span>
+          <h2 data-i18n="ct_title">Получите расчёт связки и смету под ваш бизнес</h2>
+          <p data-i18n="ct_sub">Укажите сайт или Instagram и планируемый бюджет на рекламу — для проектов с бюджетом от 150 000 ₸/мес дополнительно записываем короткий разбор.</p>
+          <form class="qual-form" id="qualForm">
+            <div class="qual-row">
+              <input type="text" class="qual-input" id="qUrl" required placeholder="Сайт или @instagram">
+              <input type="text" class="qual-input" id="qContact" required placeholder="WhatsApp / Telegram (+7...)">
+            </div>
+            <div class="qual-row">
+              <select class="qual-select" id="qBudget">
+                <option value="150k-300k">Бюджет рекламы: 150 000 – 300 000 ₸/мес</option>
+                <option value="300k+">Бюджет рекламы: 300 000 ₸+/мес</option>
+                <option value="creative-only">Нужны только моушн-ролики / сайт</option>
+              </select>
+              <button type="submit" class="btn btn-emerald" data-i18n="ct_btn_mail">Получить расчёт</button>
+            </div>
+            <div class="qual-status" id="qualStatus"></div>
+          </form>
           <div class="hero-ctas" style="margin-bottom:0">
             <a href="https://calendly.com/triples-agency/30min" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="ct_btn_cal">Выбрать время в Calendly</a>
-            <a href="mailto:hello@triples.agency?subject=Аудит%20рекламы%20KZ" class="btn btn-emerald" data-i18n="ct_btn_mail">Написать на почту</a>
           </div>
         </div>
         <div class="contact-links">
           <a href="mailto:hello@triples.agency" class="contact-link-card">
-            <span data-i18n="ct_agency">Агентская почта</span>
+            <span data-i18n="ct_agency">Почта студии</span>
             <strong>hello@triples.agency</strong>
           </a>
-          <a href="mailto:abzal.bolatkhan.01@gmail.com" class="contact-link-card">
-            <span data-i18n="ct_direct">Личная почта</span>
-            <strong>abzal.bolatkhan.01@gmail.com</strong>
+          <a href="#payment" class="contact-link-card">
+            <span data-i18n="ct_pay">Оплата и документы</span>
+            <strong>Kaspi Pay · Halyk · ИП / АВР</strong>
           </a>
           <a href="https://calendly.com/triples-agency/30min" target="_blank" rel="noopener" class="contact-link-card">
             <span>Calendly (30 мин)</span>
@@ -1309,6 +1379,12 @@
     </div>
   </footer>
 
+  <!-- Sticky Mobile Bottom CTA -->
+  <div class="mobile-sticky-cta">
+    <a href="#contact" class="btn btn-emerald" data-i18n="hero_cta_audit">Получить расчёт и разбор</a>
+    <a href="#packages" class="btn btn-ghost" data-i18n="nav_packages">Пакеты</a>
+  </div>
+
   <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
@@ -1319,9 +1395,9 @@
     const I18N = {
       ru: {
         _title: "S³ · Triple S Kazakhstan — Моушн-креативы, сайты и таргет в Казахстане",
-        util_badge: "Бесплатный аудит",
-        util_text: "5-минутный видео-разбор вашей рекламы и посадочной за 24 часа",
-        util_link: "Запросить разбор →",
+        util_badge: "Оценка проекта",
+        util_text: "Расчёт бюджета и идеи по моушн-креативам под вашу нишу за 24 часа",
+        util_link: "Получить расчёт →",
         nav_cases: "Кейсы",
         nav_creatives: "Креативы",
         nav_packages: "Пакеты",
@@ -1331,7 +1407,7 @@
         hero_badge: "Алматы · Астана · Весь Казахстан",
         hero_title: "Моушн-креативы, быстрые сайты и реклама с ценой лида от $0.18",
         hero_sub: "Собираем связку целиком: моушн-ролики Reels/TikTok, быстрый лендинг на коде без абонплаты Tilda, сквозную аналитику и запуск рекламы в Google, Meta и TikTok.",
-        hero_cta_audit: "Получить 5-мин видео-аудит",
+        hero_cta_audit: "Получить расчёт и разбор",
         hero_cta_call: "Забронировать созвон",
         trust_kaspi: "Kaspi Pay · Kaspi QR",
         trust_halyk: "Halyk Bank",
@@ -1430,20 +1506,20 @@
         a3: "Сайт на чистом коде открывается за долю секунды (меньше потерь мобильного трафика), не требует ежемесячной оплаты конструктора и полностью принадлежит вам.",
         q4: "Можете ли сделать креативы и рекламу на казахском языке?",
         a4: "Да, делаем адаптированные сценарии, титры, озвучку и лендинги как на русском, так и на живом казахском языке.",
-        ct_tag: "Бесплатный старт",
-        ct_title: "Запросите 5-минутный видео-аудит или обсудите проект",
-        ct_sub: "Пришлите ссылку на ваш сайт или Instagram-аккаунт. За 24 часа запишем разбор с идеями по креативам и расчётом бюджета.",
+        ct_tag: "Расчёт запуска",
+        ct_title: "Получите расчёт связки и смету под ваш бизнес",
+        ct_sub: "Укажите сайт или Instagram и планируемый бюджет на рекламу — для проектов с бюджетом от 150 000 ₸/мес дополнительно записываем короткий разбор.",
         ct_btn_cal: "Выбрать время в Calendly",
-        ct_btn_mail: "Написать на почту",
-        ct_agency: "Агентская почта",
-        ct_direct: "Личная почта",
+        ct_btn_mail: "Получить расчёт",
+        ct_agency: "Почта студии",
+        ct_pay: "Оплата и документы",
         foot_legal: "Официальное ИП · Kaspi Pay · Halyk Bank · АВР / ЭСФ"
       },
       kz: {
         _title: "S³ · Triple S Kazakhstan — Қазақстандағы моушн-креативтер, сайттар және таргет",
-        util_badge: "Тегін аудит",
-        util_text: "Жарнамаңыз бен сайтыңызға 24 сағат ішінде 5 минуттық видео-талдау",
-        util_link: "Талдау алу →",
+        util_badge: "Жоба есебі",
+        util_text: "Бизнесіңізге арналған бюджет есебі мен моушн-идеялар 24 сағат ішінде",
+        util_link: "Есептеу алу →",
         nav_cases: "Кейстер",
         nav_creatives: "Креативтер",
         nav_packages: "Пакеттер",
@@ -1453,7 +1529,7 @@
         hero_badge: "Алматы · Астана · Бүкіл Қазақстан",
         hero_title: "Лид құны $0.18-ден басталатын моушн-креативтер, жылдам сайттар және жарнама",
         hero_sub: "Жүйені толық жинаймыз: Reels/TikTok моушн-роликтері, Tilda абоненттік төлемінсіз таза кодтағы жылдам лендинг, аналитика және Google, Meta, TikTok жарнамасы.",
-        hero_cta_audit: "5 мин видео-аудит алу",
+        hero_cta_audit: "Есептеу мен талдау алу",
         hero_cta_call: "Кездесу белгілеу",
         trust_kaspi: "Kaspi Pay · Kaspi QR",
         trust_halyk: "Halyk Bank",
@@ -1552,13 +1628,13 @@
         a3: "Таза кодтағы сайт секундтың бөлшегінде ашылады (мобильді трафик жоғалмайды), конструкторға ай сайын ақы төлеуді қажет етпейді және толықтай сізге тиесілі болады.",
         q4: "Креативтер мен жарнаманы қазақ тілінде жасай аласыздар ма?",
         a4: "Иә, сценарийлерді, титрлерді, дыбыстауды және лендингтерді орыс тілінде де, табиғи қазақ тілінде де дайындаймыз.",
-        ct_tag: "Тегін бастау",
-        ct_title: "5 минуттық видео-аудитке өтінім беріңіз немесе жобаны талқылаңыз",
-        ct_sub: "Сайтыңызға немесе Instagram парақшаңызға сілтеме жіберіңіз. 24 сағат ішінде креатив идеялары мен бюджет есебі бар талдау жазып жібереміз.",
+        ct_tag: "Жоба есебі",
+        ct_title: "Бизнесіңізге арналған бюджет пен іске қосу есебін алыңыз",
+        ct_sub: "Сайтыңыз немесе Instagram парақшаңыз бен жарнама бюджетіңізді жазыңыз — айына 150 000 ₸+ жобаларға қосымша қысқа видео-талдау жасаймыз.",
         ct_btn_cal: "Calendly-де уақыт таңдау",
-        ct_btn_mail: "Поштаға жазу",
-        ct_agency: "Агенттік поштасы",
-        ct_direct: "Жеке пошта",
+        ct_btn_mail: "Есептеу алу",
+        ct_agency: "Студия поштасы",
+        ct_pay: "Төлем және құжаттар",
         foot_legal: "Ресми ЖК · Kaspi Pay · Halyk Bank · АВР / ЭСФ"
       }
     };
@@ -1699,6 +1775,24 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeLightbox();
     });
+
+    // Quick Qualification Form
+    const qualForm = document.getElementById("qualForm");
+    if (qualForm) {
+      qualForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const url = document.getElementById("qUrl").value.trim();
+        const contact = document.getElementById("qContact").value.trim();
+        const budget = document.getElementById("qBudget").value;
+        const status = document.getElementById("qualStatus");
+        const subj = encodeURIComponent(`Заявка на расчёт (${budget}) — ${url}`);
+        const body = encodeURIComponent(`Сайт / Instagram: ${url}\nКонтакт: ${contact}\nБюджет: ${budget}`);
+        status.textContent = currentLang === "kz"
+          ? "Өтінім дайын! Пошта клиенті ашылмаса, hello@triples.agency-ге жазыңыз."
+          : "Заявка сформирована! Если почта не открылась, напишите на hello@triples.agency.";
+        window.location.href = `mailto:hello@triples.agency?subject=${subj}&body=${body}`;
+      });
+    }
   </script>
 </body>
 </html>
