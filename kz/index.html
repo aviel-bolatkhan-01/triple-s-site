@@ -875,9 +875,11 @@
           <a href="https://calendly.com/triples-agency/30min" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="hero_cta_call">Забронировать созвон</a>
         </div>
         <div class="hero-contacts">
+          <a href="https://wa.me/77024678599" target="_blank" rel="noopener">WhatsApp: +7 702 467 8599</a>
+          <span>·</span>
           <a href="mailto:hello@triples.agency">hello@triples.agency</a>
           <span>·</span>
-          <span>Kaspi Pay / ИП / АВР</span>
+          <span>Kaspi Pay / ИП</span>
         </div>
         <div class="trust-strip">
           <span class="trust-pill"><span class="trust-dot"></span><span data-i18n="trust_kaspi">Kaspi Pay · Kaspi QR</span></span>
@@ -1355,6 +1357,10 @@
           </div>
         </div>
         <div class="contact-links">
+          <a href="https://wa.me/77024678599" target="_blank" rel="noopener" class="contact-link-card">
+            <span>WhatsApp Business</span>
+            <strong>+7 702 467 8599</strong>
+          </a>
           <a href="mailto:hello@triples.agency" class="contact-link-card">
             <span data-i18n="ct_agency">Почта студии</span>
             <strong>hello@triples.agency</strong>
@@ -1776,7 +1782,7 @@
       if (e.key === "Escape") closeLightbox();
     });
 
-    // Quick Qualification Form
+    // Quick Qualification Form -> Instant 1-tap WhatsApp Business
     const qualForm = document.getElementById("qualForm");
     if (qualForm) {
       qualForm.addEventListener("submit", (e) => {
@@ -1785,12 +1791,11 @@
         const contact = document.getElementById("qContact").value.trim();
         const budget = document.getElementById("qBudget").value;
         const status = document.getElementById("qualStatus");
-        const subj = encodeURIComponent(`Заявка на расчёт (${budget}) — ${url}`);
-        const body = encodeURIComponent(`Сайт / Instagram: ${url}\nКонтакт: ${contact}\nБюджет: ${budget}`);
+        const msg = encodeURIComponent(`Здравствуйте! Нужен расчёт (${budget}).\nСайт / Instagram: ${url}\nКонтакт: ${contact}`);
         status.textContent = currentLang === "kz"
-          ? "Өтінім дайын! Пошта клиенті ашылмаса, hello@triples.agency-ге жазыңыз."
-          : "Заявка сформирована! Если почта не открылась, напишите на hello@triples.agency.";
-        window.location.href = `mailto:hello@triples.agency?subject=${subj}&body=${body}`;
+          ? "WhatsApp ашылуда... Егер ашылмаса: +7 702 467 8599"
+          : "Открываем WhatsApp... Если не открылся: +7 702 467 8599";
+        window.open(`https://wa.me/77024678599?text=${msg}`, "_blank", "noopener");
       });
     }
   </script>
