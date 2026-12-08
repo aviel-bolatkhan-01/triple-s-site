@@ -6,12 +6,12 @@
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NFD63BGW');</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CleanTrack — GA4, GTM &amp; Meta Pixel Deduplication Kit | Triple S</title>
-<meta name="description" content="Free Pixel &amp; GA4 audit script plus a production-ready GTM container, UUIDv4 event_id deduplication helper, and mobile MMP/SKAN spec. $79 Solo / $149 Agency.">
+<title>CleanTrack: Fix Duplicate GA4, GTM &amp; Meta Pixel Tracking | Triple S</title>
+<meta name="description" content="Free browser script to catch duplicate page_views and missing Meta event_id tags, plus the GTM container and JS helper we use to fix them. $79 Solo / $149 Agency.">
 <link rel="canonical" href="https://triples.agency/tracking-kit/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta property="og:title" content="CleanTrack — GA4, GTM &amp; Meta Pixel Deduplication Kit | Triple S">
-<meta property="og:description" content="Stop corrupting ad bidding with duplicate page_views and missing Meta event_id deduplication. Free audit tool + production GTM kit.">
+<meta property="og:title" content="CleanTrack: Fix Duplicate GA4, GTM &amp; Meta Pixel Tracking | Triple S">
+<meta property="og:description" content="Catch double-fired page_views and missing Meta event_id deduplication in 10 seconds, then import the working GTM container and JS helper.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://triples.agency/tracking-kit/">
 <meta property="og:image" content="https://triples.agency/assets/og-image.jpg">
@@ -20,8 +20,8 @@
 <meta property="og:site_name" content="Triple S">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CleanTrack — GA4, GTM &amp; Meta Pixel Deduplication Kit | Triple S">
-<meta name="twitter:description" content="Free Pixel &amp; GA4 audit script plus a production-ready GTM container and event_id deduplication helper.">
+<meta name="twitter:title" content="CleanTrack: Fix Duplicate GA4, GTM &amp; Meta Pixel Tracking | Triple S">
+<meta name="twitter:description" content="Free Pixel and GA4 audit script plus the GTM container and event_id deduplication helper we install on client sites.">
 <meta name="twitter:image" content="https://triples.agency/assets/og-image.jpg">
 <meta name="theme-color" content="#F6FAF7">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -250,8 +250,8 @@
     {
       "@type": "Product",
       "@id": "https://triples.agency/tracking-kit/#product",
-      "name": "CleanTrack — GA4, GTM & Meta Pixel Attribution Kit",
-      "description": "Production-ready GTM Web Container, UUIDv4 event_id deduplication helper, live browser audit script, and single-SDK mobile MMP + SKAN 4.0 engineering spec.",
+      "name": "CleanTrack: GA4, GTM & Meta Pixel Tracking Kit",
+      "description": "Importable GTM Web Container, UUIDv4 event_id deduplication JS helper, browser audit script, and mobile MMP + SKAN 4.0 handoff spec.",
       "brand": {
         "@type": "Brand",
         "name": "Triple S"
@@ -370,11 +370,11 @@
   <main id="top">
     <section class="section">
       <div class="wrap">
-        <div class="eyebrow reveal">Digital Kit &middot; GTM + JS + Mobile Spec</div>
+        <div class="eyebrow reveal">Tracking Kit &middot; GTM + JS + Mobile Spec</div>
         <h1 class="reveal">Stop burning ad spend on broken GA4 &amp; Meta Pixel tracking.</h1>
-        <p class="section-intro reveal">Duplicate <code>page_view</code> events, double-loaded GTM snippets, and missing <code>event_id</code> deduplication quietly corrupt Meta and Google bidding. CleanTrack gives you our production-tested GTM container, UUIDv4 deduplication helper, browser auditor, and mobile MMP/SKAN engineering spec &mdash; ready to import in 15 minutes.</p>
+        <p class="section-intro reveal">Most ad accounts we audit have the same silent leaks: duplicate <code>page_view</code> fires, two GTM snippets loading on the same page, or Meta Pixel conversions sent without an <code>event_id</code> to match CAPI. We exported the exact GTM container, JS helper, browser audit script, and mobile MMP/SKAN spec we install to fix it in about 15 minutes.</p>
         <p class="cta-buttons reveal">
-          <a class="btn btn-green" href="#pricing">Get CleanTrack Kit &mdash; $79</a>
+          <a class="btn btn-green" href="#pricing">Get CleanTrack Kit ($79)</a>
           <a class="btn btn-outline-light" href="#free-tool" style="color:#14532d;border-color:#14532d;">Run the free audit script first</a>
         </p>
       </div>
@@ -382,8 +382,8 @@
 
     <section id="free-tool" class="section section--tint">
       <div class="wrap">
-        <div class="section-head"><h2>Free browser tools &mdash; test your site in 10 seconds.</h2></div>
-        <p class="section-intro">No signup required. Check if your live site is double-firing events, or generate a standalone GA4 + Meta Pixel <code>event_id</code> deduplication snippet right here.</p>
+        <div class="section-head"><h2>Free browser tools. Check your site in 10 seconds.</h2></div>
+        <p class="section-intro">No signup needed. Paste our audit snippet in Chrome DevTools to see if your site is double-firing events, or generate a copy-paste GA4 + Meta Pixel <code>event_id</code> snippet below.</p>
 
         <div class="tk-tool">
           <div class="tk-tabs" role="tablist" aria-label="CleanTrack Free Tools">
@@ -392,8 +392,8 @@
           </div>
 
           <div class="tk-panel" id="panel-audit" role="tabpanel" aria-labelledby="tab-audit">
-            <p><strong>How to run it:</strong> Open Chrome DevTools (<code>Cmd+Option+J</code> on Mac, <code>Ctrl+Shift+J</code> on Windows), paste this script into the Console, and press Enter &mdash; or drag the bookmarklet button to your bookmarks bar.</p>
-            <pre class="tk-code" id="audit-script-code">(()=&gt;{const d=window.dataLayer||[],c={sign_up:1,lead:1,generate_lead:1,purchase:1,CompleteRegistration:1,Lead:1,Purchase:1};const issues=[];if(!d.length&amp;&amp;!window.google_tag_manager&amp;&amp;typeof window.fbq!=='function'){issues.push('No tracking (GTM, dataLayer, or Meta Pixel) detected');}let g=0,lastPv=null,dups=[],m=[];d.forEach(x=&gt;{if(!x)return;if(Array.isArray(x)&amp;&amp;x[0]==='event'){const p=x[2]||{};if(x[1]==='page_view'){const k=p.page_path||location.pathname;if(lastPv===k)dups.push(k);lastPv=k;}else if(c[x[1]]&amp;&amp;!p.event_id&amp;&amp;!p.eventID)m.push(x[1]+' (gtag)');return;}if(typeof x!=='object')return;if(x.event==='gtm.js')g++;if(x.event==='page_view'||x.event==='clean_page_view'){const k=x.page_path||x['gtm.newUrl']||location.pathname;if(lastPv===k)dups.push(k);lastPv=k;}if(c[x.event]&amp;&amp;!x.event_id&amp;&amp;!x.eventID)m.push(x.event);});if(g&gt;1)issues.push('Multiple gtm.js loads ('+g+'x)');if(dups.length)issues.push('Consecutive duplicate page_view on: '+dups.join(', '));if(m.length)issues.push('Missing event_id on: '+m.join(', '));alert(issues.length?'CleanTrack Audit — ISSUES FOUND:\n- '+issues.join('\n- '):'CleanTrack Audit — PASS (0 leaks across '+d.length+' dataLayer events)');})();</pre>
+            <p><strong>How to run it:</strong> Open Chrome DevTools (<code>Cmd+Option+J</code> on Mac, <code>Ctrl+Shift+J</code> on Windows), paste this script into the Console, and hit Enter. You can also drag the bookmarklet button to your bookmarks bar.</p>
+            <pre class="tk-code" id="audit-script-code">(()=&gt;{const d=window.dataLayer||[],c={sign_up:1,lead:1,generate_lead:1,purchase:1,CompleteRegistration:1,Lead:1,Purchase:1};const issues=[];if(!d.length&amp;&amp;!window.google_tag_manager&amp;&amp;typeof window.fbq!=='function'){issues.push('No tracking (GTM, dataLayer, or Meta Pixel) detected');}let g=0,lastPv=null,dups=[],m=[];d.forEach(x=&gt;{if(!x)return;if(Array.isArray(x)&amp;&amp;x[0]==='event'){const p=x[2]||{};if(x[1]==='page_view'){const k=p.page_path||location.pathname;if(lastPv===k)dups.push(k);lastPv=k;}else if(c[x[1]]&amp;&amp;!p.event_id&amp;&amp;!p.eventID)m.push(x[1]+' (gtag)');return;}if(typeof x!=='object')return;if(x.event==='gtm.js')g++;if(x.event==='page_view'||x.event==='clean_page_view'){const k=x.page_path||x['gtm.newUrl']||location.pathname;if(lastPv===k)dups.push(k);lastPv=k;}if(c[x.event]&amp;&amp;!x.event_id&amp;&amp;!x.eventID)m.push(x.event);});if(g&gt;1)issues.push('Multiple gtm.js loads ('+g+'x)');if(dups.length)issues.push('Consecutive duplicate page_view on: '+dups.join(', '));if(m.length)issues.push('Missing event_id on: '+m.join(', '));alert(issues.length?'CleanTrack Audit - ISSUES FOUND:\n- '+issues.join('\n- '):'CleanTrack Audit - PASS (0 leaks across '+d.length+' dataLayer events)');})();</pre>
             <div class="tk-actions">
               <button class="btn btn-green" type="button" id="copy-audit-btn">Copy Console Audit Script</button>
               <a class="tk-bookmarklet" id="bookmarklet-link" href="#">CleanTrack Audit (Drag to Bookmarks)</a>
@@ -431,22 +431,22 @@
           <article class="tier">
             <span class="tier-band">01</span>
             <h3>Importable GTM Web Container</h3>
-            <p>Valid <code>exportFormatVersion: 2</code> JSON. Disables duplicate auto <code>page_view</code>s, wires <code>CE - clean_page_view</code> for SPAs, sets consent tags, and passes per-event UUIDv4 <code>event_id</code> to GA4 and Meta Pixel.</p>
+            <p>Ready to import into Google Tag Manager. Turns off automatic duplicate <code>page_view</code> fires, wires <code>CE - clean_page_view</code> for SPAs, sets consent defaults, and forwards a matching UUIDv4 <code>event_id</code> to GA4 and Meta Pixel.</p>
           </article>
           <article class="tier">
             <span class="tier-band">02</span>
             <h3>DataLayer Dedup JS Helper</h3>
-            <p>Zero-dependency <code>CleanTrack</code> script with <code>crypto.randomUUID()</code>, <code>localStorage</code> + in-memory session repeat-fire guards, and SPA route deduplication.</p>
+            <p>Plain JavaScript <code>CleanTrack</code> helper using <code>crypto.randomUUID()</code>, <code>localStorage</code> and in-memory repeat-fire guards, and SPA route deduplication. No external libraries to install.</p>
           </article>
           <article class="tier">
             <span class="tier-band">03</span>
             <h3>Live Browser Audit Overlay</h3>
-            <p>Full console/bookmarklet script that scores any site 0&ndash;100 and flags missing tracking, duplicate <code>gtm.js</code> loads, consecutive duplicate <code>page_view</code>s, and missing CAPI <code>event_id</code> keys.</p>
+            <p>Console and bookmarklet script that flags missing tracking, duplicate <code>gtm.js</code> loads, back-to-back duplicate <code>page_view</code> fires, and conversion events missing CAPI <code>event_id</code> keys.</p>
           </article>
           <article class="tier">
             <span class="tier-band">04</span>
             <h3>Mobile MMP + SKAN 4.0 Spec</h3>
-            <p>Copy-paste engineering handoff template for single-SDK mobile attribution (Singular/AppsFlyer &rarr; Meta/Google/TikTok postbacks), GAID/IDFA QA, and SKAN conversion mapping.</p>
+            <p>Engineering handoff doc for single-SDK mobile attribution (Singular or AppsFlyer postbacks to Meta, Google, and TikTok), GAID/IDFA QA checks, and SKAN conversion mapping.</p>
           </article>
         </div>
       </div>
@@ -454,50 +454,50 @@
 
     <section id="pricing" class="section section--tint">
       <div class="wrap">
-        <div class="section-head reveal"><h2>Simple one-time pricing. No subscriptions.</h2></div>
-        <p class="section-intro reveal">Built by the Triple S team (Founded by Aviel Bolatkhan) from real production attribution rebuilds. Both tiers include the full kit; choose Solo or Agency by deployment license.</p>
+        <div class="section-head reveal"><h2>One-time payment. No subscriptions.</h2></div>
+        <p class="section-intro reveal">Built by the Triple S team (Founded by Aviel Bolatkhan) from the tracking fixes we actually run on client accounts. Skip this if your GA4 and Meta Events Manager already deduplicate cleanly. Both tiers include the full zip; pick Solo or Agency based on how many sites you manage.</p>
 
         <div class="tk-pricing-grid reveal">
           <article class="tk-price-card" id="checkout-solo">
             <div>
               <span class="tier-band">Solo License</span>
               <div class="tk-price">$79</div>
-              <p>Complete kit for 1 owned brand or domain.</p>
+              <p>Full kit for 1 owned brand or domain.</p>
               <ul class="tk-list">
-                <li>Production GTM Container JSON (GA4 + Meta Dedup)</li>
+                <li>Importable GTM Container JSON (GA4 + Meta Dedup)</li>
                 <li><code>CleanTrack</code> JS DataLayer Helper</li>
                 <li>Live Browser Audit Overlay Script</li>
-                <li>Single-SDK Mobile MMP + SKAN 4.0 Engineering Spec</li>
+                <li>Single-SDK Mobile MMP + SKAN 4.0 Spec</li>
                 <li>15-Minute QA &amp; Events Manager Checklist</li>
               </ul>
             </div>
-            <a class="btn btn-green" href="https://gum.co/lfleo" target="_blank" rel="noreferrer">Get Solo Kit &mdash; $79</a>
+            <a class="btn btn-green" href="https://gum.co/lfleo" target="_blank" rel="noreferrer">Get Solo Kit ($79)</a>
           </article>
 
           <article class="tk-price-card tk-price-card--featured" id="checkout-agency">
             <div>
               <span class="tier-band">Agency Unlimited</span>
               <div class="tk-price">$149</div>
-              <p>Complete kit licensed for unlimited client deployments.</p>
+              <p>Full kit licensed for unlimited client deployments.</p>
               <ul class="tk-list">
                 <li>Everything in Solo, for <strong>unlimited client sites</strong></li>
                 <li>White-label QA handoff rights for client teams</li>
-                <li>All future v1.x container updates included</li>
+                <li>All future container updates included</li>
               </ul>
             </div>
-            <a class="btn btn-green" href="https://gum.co/lfleo" target="_blank" rel="noreferrer">Get Agency Kit &mdash; $149</a>
+            <a class="btn btn-green" href="https://gum.co/lfleo" target="_blank" rel="noreferrer">Get Agency Kit ($149)</a>
           </article>
         </div>
 
         <div style="margin-top:44px;">
           <div class="section-head reveal"><h3>More Triple S Kits</h3></div>
-          <p class="section-intro reveal" style="margin-bottom:20px;">Production templates we built from real paid-media and analytics engineering engagements. Instant download via Gumroad.</p>
-          <div class="tk-pricing-grid reveal" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+          <p class="section-intro reveal" style="margin-bottom:20px;">Other working files we exported from our day-to-day ad-ops and analytics work. Instant download on Gumroad.</p>
+          <div class="tk-pricing-grid reveal" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
             <article class="tk-price-card">
               <div>
                 <span class="tier-band">Server-Side GTM + CAPI</span>
                 <h4 style="margin:8px 0 6px;font-size:1.05rem;color:#0f1f17;">sGTM + Meta CAPI Setup Blueprint</h4>
-                <p style="font-size:0.92rem;color:#3d4f46;margin-bottom:14px;">Importable Server + Web forwarder JSON containers, Stape/Cloud Run setup, and EMQ 8.0+ QA checklist. $99 Solo / $199 Agency.</p>
+                <p style="font-size:0.92rem;color:#3d4f46;margin-bottom:14px;">Importable Server and Web forwarder JSON containers, Stape/Cloud Run steps, and an EMQ 8.0+ QA checklist. $99 Solo / $199 Agency.</p>
               </div>
               <a class="btn btn-outline-dark" href="https://gum.co/oykban" target="_blank" rel="noreferrer">Get sGTM Blueprint ($99) &rarr;</a>
             </article>
@@ -505,7 +505,7 @@
               <div>
                 <span class="tier-band">Google Ads + PMax</span>
                 <h4 style="margin:8px 0 6px;font-size:1.05rem;color:#0f1f17;">Negative Keyword Mega-Lists (20 Verticals)</h4>
-                <p style="font-size:0.92rem;color:#3d4f46;margin-bottom:14px;">21 Google Ads Editor CSVs (3,795 curated terms) covering 20 high-CPC verticals + universal exclusions. $49 Solo / $99 Agency.</p>
+                <p style="font-size:0.92rem;color:#3d4f46;margin-bottom:14px;">21 Google Ads Editor CSVs (3,795 terms) covering 20 high-CPC verticals plus universal junk exclusions. $49 Solo / $99 Agency.</p>
               </div>
               <a class="btn btn-outline-dark" href="https://gum.co/nqitkne" target="_blank" rel="noreferrer">Get Mega-Lists ($49) &rarr;</a>
             </article>
@@ -513,9 +513,17 @@
               <div>
                 <span class="tier-band">Claude &amp; Cursor Workflows</span>
                 <h4 style="margin:8px 0 6px;font-size:1.05rem;color:#0f1f17;">15 AI Performance Marketing Skills</h4>
-                <p style="font-size:0.92rem;color:#3d4f46;margin-bottom:14px;">15 battle-tested SKILL.md + .cursorrules workflows for GA4 audits, search term mining, CAPI debugging, and SQL ROAS cohorts. $59 Solo / $129 Agency.</p>
+                <p style="font-size:0.92rem;color:#3d4f46;margin-bottom:14px;">15 practical SKILL.md and .cursorrules workflows for GA4 audits, search term mining, CAPI debugging, and SQL ROAS cohorts. $59 Solo / $129 Agency.</p>
               </div>
               <a class="btn btn-outline-dark" href="https://gum.co/vscrl" target="_blank" rel="noreferrer">Get AI Skills Pack ($59) &rarr;</a>
+            </article>
+            <article class="tk-price-card">
+              <div>
+                <span class="tier-band">Google Sheets + Apps Script</span>
+                <h4 style="margin:8px 0 6px;font-size:1.05rem;color:#0f1f17;">Ad-Pacing &amp; Anomaly Alert Pack</h4>
+                <p style="font-size:0.92rem;color:#3d4f46;margin-bottom:14px;">Apps Script files and sheet template for MTD pacing, EOM spend forecasts, and Slack/email alerts on zero-spend or CPA spikes. $49 Solo / $119 Agency.</p>
+              </div>
+              <a class="btn btn-outline-dark" href="https://gum.co/bosjml" target="_blank" rel="noreferrer">Get Pacing Pack ($49) &rarr;</a>
             </article>
           </div>
         </div>
@@ -609,7 +617,7 @@
             statusEl.textContent = 'Copied to clipboard.';
             setTimeout(() => { statusEl.textContent = ''; }, 2500);
           }).catch(() => {
-            statusEl.textContent = 'Clipboard blocked — select and copy manually.';
+            statusEl.textContent = 'Clipboard blocked. Select and copy manually.';
           });
         } else {
           statusEl.textContent = 'Select and copy the snippet manually.';
