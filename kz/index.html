@@ -298,36 +298,50 @@
       font-weight: 500;
       cursor: pointer;
     }
-    .ad h3 { font-size: 16px; margin-top: 12px; }
+    .ad h3 { font-size: 16px; margin-top: 10px; }
     .ad p { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+    .ad-badge {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 16, 18, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
 
-    .retail-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+    .proof-drawer {
       margin-top: 28px;
     }
-    .tile {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--r);
-      overflow: hidden;
-    }
-    .tile .m { position: relative; aspect-ratio: 16 / 9; background: #000; }
-    .tile video { width: 100%; height: 100%; object-fit: cover; }
-    .tile .play {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      border: 0;
-      background: rgba(0, 0, 0, 0.18);
-      cursor: pointer;
-    }
-    .tile .play span {
-      height: 38px;
-      padding: 0 16px;
+    .proof-drawer summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
       border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      list-style: none;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .proof-drawer summary::-webkit-details-marker { display: none; }
+    .proof-drawer summary:hover { border-color: rgba(255, 255, 255, 0.28); }
+    .proof-drawer summary::after {
+      content: "+";
+      font-size: 16px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .proof-drawer[open] summary::after { content: "−"; }
+    .proof-drawer[open] .dash-grid { margin-top: 20px; }
       background: rgba(15, 16, 18, 0.82);
       color: var(--ink);
       border: 1px solid var(--line);
@@ -501,20 +515,45 @@
     }
 
     @media (max-width: 720px) {
-      .wrap { padding: 0 18px; }
-      section { padding: 56px 0; }
+      html, body { overflow-x: clip; }
+      .wrap { padding: 0 16px; }
+      section { padding: 38px 0; }
+      section h2 { font-size: clamp(23px, 6.4vw, 29px); }
+      .lead { margin-top: 8px; font-size: 15px; }
       .nav ul, .nav .btn-primary { display: none; }
-      .hero { padding: 28px 0 44px; min-height: auto; overflow-x: hidden; }
-      .hero h1 { font-size: clamp(27px, 7.4vw, 35px); }
-      .hero-sub { font-size: 15.5px; margin: 16px 0 22px; }
-      .ctas { flex-direction: column; }
-      .ctas .btn { width: 100%; height: 48px; }
-      .phones { height: 300px; max-width: 100%; overflow: hidden; }
-      .phone { width: 146px; }
+      .hero { padding: 18px 0 28px; min-height: auto; overflow-x: hidden; }
+      .hero-grid { gap: 22px; }
+      .hero h1 { font-size: clamp(25px, 7vw, 33px); }
+      .hero-sub { font-size: 15px; margin: 12px 0 18px; }
+      .ctas { flex-direction: column; gap: 10px; }
+      .ctas .btn { width: 100%; height: 46px; }
+      .hero-meta { margin-top: 14px; font-size: 12.5px; }
+      .phones {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        height: auto;
+        max-width: 100%;
+        overflow: visible;
+      }
+      .phone {
+        position: static;
+        width: 100%;
+        transform: none !important;
+        border-radius: 18px;
+        border-width: 3px;
+      }
+      .res-grid { margin-top: 22px; gap: 14px; }
+      .res-main { padding: 20px; }
+      .stat-card { padding: 20px; }
+      .cpl { margin-top: 20px; padding-top: 18px; gap: 16px; }
       .cpl, .dash-grid, .qual-row { grid-template-columns: 1fr; }
-      .reel-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .founder { grid-template-columns: 1fr; gap: 18px; }
-      .founder img { width: 112px; height: 112px; }
+      .reel-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 22px; }
+      .ad h3 { font-size: 14.5px; margin-top: 8px; }
+      .ad p { font-size: 12.5px; }
+      .proof-drawer summary { width: 100%; justify-content: space-between; font-size: 13px; padding: 11px 16px; }
+      .founder { grid-template-columns: 1fr; gap: 16px; }
+      .founder img { width: 96px; height: 96px; }
       footer { padding-bottom: 84px; }
       .mobile-bar {
         display: flex;
@@ -539,8 +578,8 @@
     <div class="wrap nav">
       <a href="#" class="brand">Triple S · Казахстан</a>
       <ul>
-        <li><a href="#results" data-i18n="nav_cases">Кейсы</a></li>
         <li><a href="#creatives" data-i18n="nav_creatives">Креативы</a></li>
+        <li><a href="#results" data-i18n="nav_cases">Кейсы</a></li>
         <li><a href="#packages" data-i18n="nav_packages">Тарифы</a></li>
         <li><a href="#payment" data-i18n="nav_payment">Оплата</a></li>
         <li><a href="#contact" data-i18n="nav_contact">Контакт</a></li>
@@ -586,10 +625,64 @@
     </div>
   </section>
 
+  <section id="creatives">
+    <div class="wrap">
+      <h2 data-i18n="cr_title">Моушн-креативы, которые останавливают ленту</h2>
+      <p class="lead" data-i18n="cr_lead">Делаем ролики для Instagram Reels и TikTok с живой типографикой и озвучкой на русском и казахском языках.</p>
+
+      <div class="reel-grid">
+        <div class="ad">
+          <div class="frame">
+            <span class="ad-badge" data-i18n="badge_motion">Моушн</span>
+            <video muted loop playsinline poster="assets/dostar-where-motion.jpg" preload="metadata">
+              <source src="assets/dostar-where-motion.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="sound" data-i18n="snd_on">Звук</button>
+          </div>
+          <h3>Dostar · Куда пойдём?</h3>
+          <p data-i18n="ad1_d">Динамичный сценарий с UI-опросом</p>
+        </div>
+        <div class="ad">
+          <div class="frame">
+            <span class="ad-badge" data-i18n="badge_stock">Сток + графика</span>
+            <video muted loop playsinline poster="assets/dostar-receipt-stock.jpg" preload="metadata">
+              <source src="assets/dostar-receipt-stock.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="sound" data-i18n="snd_on">Звук</button>
+          </div>
+          <h3>Dostar · Кэшбек с чека</h3>
+          <p data-i18n="ad2_d">Механика сканирования за 15 сек</p>
+        </div>
+        <div class="ad">
+          <div class="frame">
+            <span class="ad-badge" data-i18n="badge_motion">Моушн</span>
+            <video muted loop playsinline poster="assets/dostar-meet-motion.jpg" preload="metadata">
+              <source src="assets/dostar-meet-motion.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="sound" data-i18n="snd_on">Звук</button>
+          </div>
+          <h3>Dostar · Встреча</h3>
+          <p data-i18n="ad3_d">Хук за первые 2 секунды для Reels</p>
+        </div>
+        <div class="ad">
+          <div class="frame">
+            <span class="ad-badge" data-i18n="badge_motion">Моушн</span>
+            <video muted loop playsinline poster="assets/dostar-two-motion.jpg" preload="metadata">
+              <source src="assets/dostar-two-motion.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="sound" data-i18n="snd_on">Звук</button>
+          </div>
+          <h3>Dostar · На двоих</h3>
+          <p data-i18n="ad4_d">Оффер с цифрой выгоды</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="results" class="band">
     <div class="wrap">
       <h2 data-i18n="res_title">Снижаем стоимость заявки на живых бюджетах</h2>
-      <p class="lead" data-i18n="res_lead">Реальные показатели из кабинетов Google Ads, Meta Ads Manager и TikTok Ads. Нажмите на любой скриншот, чтобы увеличить.</p>
+      <p class="lead" data-i18n="res_lead">Реальные показатели из кабинетов Google Ads, Meta Ads Manager и TikTok Ads.</p>
 
       <div class="res-grid">
         <div class="res-main">
@@ -619,116 +712,39 @@
         </div>
       </div>
 
-      <div class="dash-grid">
-        <figure class="dash-card" data-zoom="assets/center-matrasov-google-ads.webp">
-          <img src="assets/center-matrasov-google-ads.webp" alt="Center Matrasov Google Ads">
-          <figcaption class="dash-cap">
-            <b data-i18n="d1_t">Center Matrasov · Google Ads</b>
-            <span data-i18n="d1_d">8 492 конверсии, $0.14–$0.18 за лид</span>
-          </figcaption>
-        </figure>
-        <figure class="dash-card" data-zoom="assets/center-matrasov-meta.webp">
-          <img src="assets/center-matrasov-meta.webp" alt="Center Matrasov Meta Ads">
-          <figcaption class="dash-cap">
-            <b data-i18n="d2_t">Center Matrasov · Meta Ads</b>
-            <span data-i18n="d2_d">Снижение CPL с $1.02 до $0.36</span>
-          </figcaption>
-        </figure>
-        <figure class="dash-card" data-zoom="assets/clinic-meta-leadgen.webp">
-          <img src="assets/clinic-meta-leadgen.webp" alt="Clinic Meta Leadgen">
-          <figcaption class="dash-cap">
-            <b data-i18n="d3_t">Клиника · Meta Leadgen</b>
-            <span data-i18n="d3_d">Стабильные лид-формы и записи через Reels</span>
-          </figcaption>
-        </figure>
-        <figure class="dash-card" data-zoom="assets/leroy-merlin-google-ads.webp">
-          <img src="assets/leroy-merlin-google-ads.webp" alt="Leroy Merlin Google Ads">
-          <figcaption class="dash-cap">
-            <b data-i18n="d4_t">Leroy Merlin · Google Ads &amp; SA360</b>
-            <span data-i18n="d4_d">Масштабирование ритейла в Казахстане</span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="creatives">
-    <div class="wrap">
-      <h2 data-i18n="cr_title">Моушн-креативы, которые останавливают ленту</h2>
-      <p class="lead" data-i18n="cr_lead">Делаем ролики для Instagram Reels и TikTok с живой типографикой и озвучкой на русском и казахском языках.</p>
-
-      <div class="reel-grid">
-        <div class="ad">
-          <div class="frame">
-            <video muted loop playsinline poster="assets/dostar-where-motion.jpg" preload="metadata">
-              <source src="assets/dostar-where-motion.mp4" type="video/mp4">
-            </video>
-            <button type="button" class="sound" data-i18n="snd_on">Звук</button>
-          </div>
-          <h3>Dostar · Куда пойдём?</h3>
-          <p data-i18n="ad1_d">Динамичный сценарий с UI-опросом</p>
+      <details class="proof-drawer">
+        <summary data-i18n="proof_toggle">Показать скриншоты рекламных кабинетов (4)</summary>
+        <div class="dash-grid">
+          <figure class="dash-card" data-zoom="assets/center-matrasov-google-ads.webp">
+            <img src="assets/center-matrasov-google-ads.webp" alt="Center Matrasov Google Ads">
+            <figcaption class="dash-cap">
+              <b data-i18n="d1_t">Center Matrasov · Google Ads</b>
+              <span data-i18n="d1_d">8 492 конверсии, $0.14–$0.18 за лид</span>
+            </figcaption>
+          </figure>
+          <figure class="dash-card" data-zoom="assets/center-matrasov-meta.webp">
+            <img src="assets/center-matrasov-meta.webp" alt="Center Matrasov Meta Ads">
+            <figcaption class="dash-cap">
+              <b data-i18n="d2_t">Center Matrasov · Meta Ads</b>
+              <span data-i18n="d2_d">Снижение CPL с $1.02 до $0.36</span>
+            </figcaption>
+          </figure>
+          <figure class="dash-card" data-zoom="assets/clinic-meta-leadgen.webp">
+            <img src="assets/clinic-meta-leadgen.webp" alt="Clinic Meta Leadgen">
+            <figcaption class="dash-cap">
+              <b data-i18n="d3_t">Клиника · Meta Leadgen</b>
+              <span data-i18n="d3_d">Стабильные лид-формы и записи через Reels</span>
+            </figcaption>
+          </figure>
+          <figure class="dash-card" data-zoom="assets/leroy-merlin-google-ads.webp">
+            <img src="assets/leroy-merlin-google-ads.webp" alt="Leroy Merlin Google Ads">
+            <figcaption class="dash-cap">
+              <b data-i18n="d4_t">Leroy Merlin · Google Ads &amp; SA360</b>
+              <span data-i18n="d4_d">Масштабирование ритейла в Казахстане</span>
+            </figcaption>
+          </figure>
         </div>
-        <div class="ad">
-          <div class="frame">
-            <video muted loop playsinline poster="assets/dostar-receipt-stock.jpg" preload="metadata">
-              <source src="assets/dostar-receipt-stock.mp4" type="video/mp4">
-            </video>
-            <button type="button" class="sound" data-i18n="snd_on">Звук</button>
-          </div>
-          <h3>Dostar · Кэшбек с чека</h3>
-          <p data-i18n="ad2_d">Механика сканирования за 15 сек</p>
-        </div>
-        <div class="ad">
-          <div class="frame">
-            <video muted loop playsinline poster="assets/dostar-meet-motion.jpg" preload="metadata">
-              <source src="assets/dostar-meet-motion.mp4" type="video/mp4">
-            </video>
-            <button type="button" class="sound" data-i18n="snd_on">Звук</button>
-          </div>
-          <h3>Dostar · Встреча</h3>
-          <p data-i18n="ad3_d">Хук за первые 2 секунды для Reels</p>
-        </div>
-        <div class="ad">
-          <div class="frame">
-            <video muted loop playsinline poster="assets/dostar-two-motion.jpg" preload="metadata">
-              <source src="assets/dostar-two-motion.mp4" type="video/mp4">
-            </video>
-            <button type="button" class="sound" data-i18n="snd_on">Звук</button>
-          </div>
-          <h3>Dostar · На двоих</h3>
-          <p data-i18n="ad4_d">Оффер с цифрой выгоды</p>
-        </div>
-      </div>
-
-      <div class="retail-grid">
-        <figure class="tile">
-          <div class="m">
-            <video muted loop playsinline poster="assets/leroy.jpg" preload="metadata">
-              <source src="assets/leroy.mp4" type="video/mp4">
-            </video>
-            <button type="button" class="play"><span data-i18n="play_lbl">Смотреть</span></button>
-          </div>
-          <figcaption><b>Leroy Merlin</b><span data-i18n="ret1">Поиск и видео для ритейла</span></figcaption>
-        </figure>
-        <figure class="tile">
-          <div class="m">
-            <video muted loop playsinline poster="assets/askona.jpg" preload="metadata">
-              <source src="assets/askona.mp4" type="video/mp4">
-            </video>
-            <button type="button" class="play"><span data-i18n="play_lbl">Смотреть</span></button>
-          </div>
-          <figcaption><b>Askona</b><span data-i18n="ret2">Охваты и лидогенерация</span></figcaption>
-        </figure>
-        <figure class="tile">
-          <div class="m">
-            <video muted loop playsinline poster="assets/bic.jpg" preload="metadata">
-              <source src="assets/bic.mp4" type="video/mp4">
-            </video>
-            <button type="button" class="play"><span data-i18n="play_lbl">Смотреть</span></button>
-          </div>
-          <figcaption><b>BIC</b><span data-i18n="ret3">Брендовые видеокампании</span></figcaption>
-        </figure>
-      </div>
+      </details>
     </div>
   </section>
 
@@ -913,6 +929,9 @@
         cr_title: "Моушн-креативы, которые останавливают ленту",
         cr_lead: "Делаем ролики для Instagram Reels и TikTok с живой типографикой и озвучкой на русском и казахском языках.",
         snd_on: "Звук",
+        badge_motion: "Моушн",
+        badge_stock: "Сток + графика",
+        proof_toggle: "Показать скриншоты рекламных кабинетов (4)",
         ad1_d: "Динамичный сценарий с UI-опросом",
         ad2_d: "Механика сканирования за 15 сек",
         ad3_d: "Хук за первые 2 секунды для Reels",
@@ -994,6 +1013,9 @@
         cr_title: "Лентаны тоқтататын моушн-креативтер",
         cr_lead: "Instagram Reels және TikTok үшін орыс және қазақ тілдеріндегі заманауи типографика мен дыбыстауы бар роликтер.",
         snd_on: "Дыбыс",
+        badge_motion: "Моушн",
+        badge_stock: "Сток + графика",
+        proof_toggle: "Жарнама кабинеттерінің скриншоттарын көру (4)",
         ad1_d: "UI-сауалнамасы бар серпінді сценарий",
         ad2_d: "15 секундта чек сканерлеу механикасы",
         ad3_d: "Reels үшін алғашқы 2 секундтағы ілмек",
