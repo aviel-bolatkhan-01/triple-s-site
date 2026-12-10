@@ -224,6 +224,143 @@
       display: block;
     }
 
+    /* Launched Campaigns */
+    .camp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 32px;
+    }
+    .camp-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .camp-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0a0b0d;
+      overflow: hidden;
+    }
+    .camp-media video,
+    .camp-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .camp-media img[data-zoom] { cursor: zoom-in; }
+    .camp-media .play {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: rgba(0, 0, 0, 0.24);
+      cursor: pointer;
+      transition: opacity 0.16s ease;
+    }
+    .camp-media .play span {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: rgba(15, 16, 18, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+    }
+    .camp-metric-stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1b1e26 0%, #101216 100%);
+      padding: 16px;
+      text-align: center;
+    }
+    .camp-metric-stage b {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .camp-metric-stage span {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .camp-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .camp-kicker {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .camp-headline {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .camp-more {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .camp-more summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      list-style: none;
+    }
+    .camp-more summary::-webkit-details-marker { display: none; }
+    .camp-more summary:hover { color: var(--ink); }
+    .camp-more summary::after {
+      content: "+";
+      font-size: 15px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .camp-more[open] summary::after { content: "−"; }
+    .camp-more-body {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .camp-shots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .camp-shots img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      cursor: zoom-in;
+    }
+
     /* Results Band */
     .res-grid {
       display: grid;
@@ -542,6 +679,7 @@
 
     @media (max-width: 980px) {
       .hero-grid, .res-grid, .contact-grid { grid-template-columns: 1fr; }
+      .camp-grid { grid-template-columns: repeat(2, 1fr); }
       .phones { height: 420px; max-width: 440px; margin: 0 auto; }
       .reel-grid { grid-template-columns: repeat(2, 1fr); }
       .retail-grid { grid-template-columns: 1fr; }
@@ -585,7 +723,7 @@
       .res-main { padding: 20px; }
       .stat-card { padding: 20px; }
       .cpl { margin-top: 20px; padding-top: 18px; gap: 16px; }
-      .cpl, .dash-grid, .qual-row { grid-template-columns: 1fr; }
+      .cpl, .dash-grid, .qual-row, .camp-grid { grid-template-columns: 1fr; gap: 14px; }
       .reel-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 22px; }
       .ad h3 { font-size: 14.5px; margin-top: 8px; }
       .ad p { font-size: 12.5px; }
@@ -766,70 +904,128 @@
 
   <section id="results" class="band">
     <div class="wrap">
-      <h2 data-i18n="res_title">Снижаем стоимость заявки на живых бюджетах</h2>
-      <p class="lead" data-i18n="res_lead">Реальные показатели из кабинетов Google Ads, Meta Ads Manager и TikTok Ads.</p>
+      <h2 data-i18n="res_title">Запущенные кампании и результаты</h2>
+      <p class="lead" data-i18n="res_lead">Ключевые цифры по нашим кампаниям. Нажмите «Подробнее» под любой карточкой, чтобы открыть детали и скриншоты кабинетов.</p>
 
-      <div class="res-grid">
-        <div class="res-main">
-          <h3 data-i18n="cm_title">Center Matrasov · Казахстан (e-commerce)</h3>
-          <p data-i18n="cm_desc">8 месяцев оптимизации Google, Meta и TikTok со сквозной передачей лидов. Поток заявок вырос на 200%+ при прежнем бюджете.</p>
-          <div class="cpl">
-            <div>
-              <div class="platform" data-i18n="cm_g">Google Ads · цена лида</div>
-              <div class="vals"><span class="from">$0.82</span><span class="to">$0.18</span></div>
-            </div>
-            <div>
-              <div class="platform" data-i18n="cm_m">Meta Ads · цена лида</div>
-              <div class="vals"><span class="from">$1.02</span><span class="to">$0.36</span></div>
-            </div>
+      <div class="camp-grid">
+        <article class="camp-card">
+          <div class="camp-media">
+            <img src="assets/center-matrasov-meta.webp" alt="Center Matrasov Meta Ads" data-zoom="assets/center-matrasov-meta.webp">
           </div>
-        </div>
+          <div class="camp-body">
+            <div class="camp-kicker">Center Matrasov · Казахстан</div>
+            <div class="camp-headline" data-i18n="c1_h">$1.02 → $0.36 · +200% заявок</div>
+            <details class="camp-more">
+              <summary data-i18n="more_lbl">Подробнее</summary>
+              <div class="camp-more-body">
+                <p data-i18n="c1_d">8 месяцев оптимизации Google Ads ($0.82 → $0.18), Meta ($1.02 → $0.36) и TikTok. 8 492 конверсии при прежнем бюджете.</p>
+                <div class="camp-shots">
+                  <img src="assets/center-matrasov-google-ads.webp" alt="Center Matrasov Google Ads" data-zoom="assets/center-matrasov-google-ads.webp">
+                  <img src="assets/center-matrasov-meta.webp" alt="Center Matrasov Meta Ads" data-zoom="assets/center-matrasov-meta.webp">
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
 
-        <div class="res-side">
-          <div class="stat-card">
-            <b>$10 → $1</b>
-            <span data-i18n="st_nkb">NKB Group (электромобили) — снижение CPL на 90% за 1 месяц после пересборки аккаунта и трекинга.</span>
+        <article class="camp-card">
+          <div class="camp-media">
+            <div class="camp-metric-stage">
+              <b>$10 → $1</b>
+              <span>−90% CPL за 1 месяц</span>
+            </div>
           </div>
-          <div class="stat-card dark">
-            <b>$30K+/мес</b>
-            <span data-i18n="st_ent">Опыт ведения Leroy Merlin, Askona и BIC в Google Ads, DV360, SA360 и Meta.</span>
+          <div class="camp-body">
+            <div class="camp-kicker">NKB Group · Электромобили</div>
+            <div class="camp-headline" data-i18n="c2_h">С $10 до $1 за заявку</div>
+            <details class="camp-more">
+              <summary data-i18n="more_lbl">Подробнее</summary>
+              <div class="camp-more-body">
+                <p data-i18n="c2_d">Снижение CPL на 90% за первый месяц после полной пересборки структуры аккаунта, креативов и сквозного трекинга.</p>
+              </div>
+            </details>
           </div>
-        </div>
+        </article>
+
+        <article class="camp-card">
+          <div class="camp-media">
+            <video muted loop playsinline poster="assets/leroy.jpg" preload="metadata">
+              <source src="assets/leroy.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="play"><span data-i18n="play_lbl">Смотреть</span></button>
+          </div>
+          <div class="camp-body">
+            <div class="camp-kicker">Leroy Merlin · Ритейл</div>
+            <div class="camp-headline" data-i18n="c3_h">Поиск, SA360 и видеокампании</div>
+            <details class="camp-more">
+              <summary data-i18n="more_lbl">Подробнее</summary>
+              <div class="camp-more-body">
+                <p data-i18n="c3_d">Масштабирование ритейла в Казахстане в Google Ads, Search Ads 360 и видеоформатах на крупных бюджетах ($30K+/мес).</p>
+                <div class="camp-shots">
+                  <img src="assets/leroy-merlin-google-ads.webp" alt="Leroy Merlin Google Ads" data-zoom="assets/leroy-merlin-google-ads.webp">
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="camp-card">
+          <div class="camp-media">
+            <video muted loop playsinline poster="assets/askona.jpg" preload="metadata">
+              <source src="assets/askona.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="play"><span data-i18n="play_lbl">Смотреть</span></button>
+          </div>
+          <div class="camp-body">
+            <div class="camp-kicker">Askona · Товары для сна</div>
+            <div class="camp-headline" data-i18n="c4_h">Охваты и перформанс-лидген</div>
+            <details class="camp-more">
+              <summary data-i18n="more_lbl">Подробнее</summary>
+              <div class="camp-more-body">
+                <p data-i18n="c4_d">Запуск и ведение охватно-перформансных кампаний в Google Ads, DV360 и Meta для мебельного ритейла.</p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="camp-card">
+          <div class="camp-media">
+            <video muted loop playsinline poster="assets/bic.jpg" preload="metadata">
+              <source src="assets/bic.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="play"><span data-i18n="play_lbl">Смотреть</span></button>
+          </div>
+          <div class="camp-body">
+            <div class="camp-kicker">BIC · FMCG</div>
+            <div class="camp-headline" data-i18n="c5_h">Брендовые видеокампании</div>
+            <details class="camp-more">
+              <summary data-i18n="more_lbl">Подробнее</summary>
+              <div class="camp-more-body">
+                <p data-i18n="c5_d">Медийные и видеокампании с контролем частоты и стоимости просмотра в YouTube и Display &amp; Video 360.</p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="camp-card">
+          <div class="camp-media">
+            <img src="assets/clinic-meta-leadgen.webp" alt="Clinic Meta Leadgen" data-zoom="assets/clinic-meta-leadgen.webp">
+          </div>
+          <div class="camp-body">
+            <div class="camp-kicker" data-i18n="d3_t">Клиника · Meta Leadgen</div>
+            <div class="camp-headline" data-i18n="c6_h">Стабильные записи через Reels</div>
+            <details class="camp-more">
+              <summary data-i18n="more_lbl">Подробнее</summary>
+              <div class="camp-more-body">
+                <p data-i18n="c6_d">Лид-формы и связка с Reels-креативами для медицинского центра с ежедневным потоком обращений.</p>
+                <div class="camp-shots">
+                  <img src="assets/clinic-meta-leadgen.webp" alt="Clinic Meta Leadgen" data-zoom="assets/clinic-meta-leadgen.webp">
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
       </div>
-
-      <details class="proof-drawer">
-        <summary data-i18n="proof_toggle">Показать скриншоты рекламных кабинетов (4)</summary>
-        <div class="dash-grid">
-          <figure class="dash-card" data-zoom="assets/center-matrasov-google-ads.webp">
-            <img src="assets/center-matrasov-google-ads.webp" alt="Center Matrasov Google Ads">
-            <figcaption class="dash-cap">
-              <b data-i18n="d1_t">Center Matrasov · Google Ads</b>
-              <span data-i18n="d1_d">8 492 конверсии, $0.14–$0.18 за лид</span>
-            </figcaption>
-          </figure>
-          <figure class="dash-card" data-zoom="assets/center-matrasov-meta.webp">
-            <img src="assets/center-matrasov-meta.webp" alt="Center Matrasov Meta Ads">
-            <figcaption class="dash-cap">
-              <b data-i18n="d2_t">Center Matrasov · Meta Ads</b>
-              <span data-i18n="d2_d">Снижение CPL с $1.02 до $0.36</span>
-            </figcaption>
-          </figure>
-          <figure class="dash-card" data-zoom="assets/clinic-meta-leadgen.webp">
-            <img src="assets/clinic-meta-leadgen.webp" alt="Clinic Meta Leadgen">
-            <figcaption class="dash-cap">
-              <b data-i18n="d3_t">Клиника · Meta Leadgen</b>
-              <span data-i18n="d3_d">Стабильные лид-формы и записи через Reels</span>
-            </figcaption>
-          </figure>
-          <figure class="dash-card" data-zoom="assets/leroy-merlin-google-ads.webp">
-            <img src="assets/leroy-merlin-google-ads.webp" alt="Leroy Merlin Google Ads">
-            <figcaption class="dash-cap">
-              <b data-i18n="d4_t">Leroy Merlin · Google Ads &amp; SA360</b>
-              <span data-i18n="d4_d">Масштабирование ритейла в Казахстане</span>
-            </figcaption>
-          </figure>
-        </div>
-      </details>
     </div>
   </section>
 
@@ -996,8 +1192,21 @@
         hero_cta: "Получить расчёт",
         hero_pay: "Kaspi Pay · Halyk · Официальное ИП · АВР",
         logos_lbl: "Опыт работы с брендами",
-        res_title: "Снижаем стоимость заявки на живых бюджетах",
-        res_lead: "Реальные показатели из кабинетов Google Ads, Meta Ads Manager и TikTok Ads. Нажмите на любой скриншот, чтобы увеличить.",
+        res_title: "Запущенные кампании и результаты",
+        res_lead: "Ключевые цифры по нашим кампаниям. Нажмите «Подробнее» под любой карточкой, чтобы открыть детали и скриншоты кабинетов.",
+        more_lbl: "Подробнее",
+        c1_h: "$1.02 → $0.36 · +200% заявок",
+        c1_d: "8 месяцев оптимизации Google Ads ($0.82 → $0.18), Meta ($1.02 → $0.36) и TikTok. 8 492 конверсии при прежнем бюджете.",
+        c2_h: "С $10 до $1 за заявку",
+        c2_d: "Снижение CPL на 90% за первый месяц после полной пересборки структуры аккаунта, креативов и сквозного трекинга.",
+        c3_h: "Поиск, SA360 и видеокампании",
+        c3_d: "Масштабирование ритейла в Казахстане в Google Ads, Search Ads 360 и видеоформатах на крупных бюджетах ($30K+/мес).",
+        c4_h: "Охваты и перформанс-лидген",
+        c4_d: "Запуск и ведение охватно-перформансных кампаний в Google Ads, DV360 и Meta для мебельного ритейла.",
+        c5_h: "Брендовые видеокампании",
+        c5_d: "Медийные и видеокампании с контролем частоты и стоимости просмотра в YouTube и Display & Video 360.",
+        c6_h: "Стабильные записи через Reels",
+        c6_d: "Лид-формы и связка с Reels-креативами для медицинского центра с ежедневным потоком обращений.",
         cm_title: "Center Matrasov · Казахстан (e-commerce)",
         cm_desc: "8 месяцев оптимизации Google, Meta и TikTok со сквозной передачей лидов. Поток заявок вырос на 200%+ при прежнем бюджете.",
         cm_g: "Google Ads · цена лида",
@@ -1081,8 +1290,21 @@
         hero_cta: "Есептеу алу",
         hero_pay: "Kaspi Pay · Halyk · Ресми ЖК · АВР",
         logos_lbl: "Брендтермен жұмыс тәжірибесі",
-        res_title: "Нақты бюджеттерде өтінім бағасын төмендетеміз",
-        res_lead: "Google Ads, Meta Ads Manager және TikTok Ads кабинеттеріндегі нақты көрсеткіштер. Үлкейту үшін скриншотты басыңыз.",
+        res_title: "Іске қосылған кампаниялар мен нәтижелер",
+        res_lead: "Кампанияларымыздың негізгі көрсеткіштері. Толық ақпарат пен кабинет скриншоттарын көру үшін «Толығырақ» батырмасын басыңыз.",
+        more_lbl: "Толығырақ",
+        c1_h: "$1.02 → $0.36 · +200% өтінім",
+        c1_d: "Google Ads ($0.82 → $0.18), Meta ($1.02 → $0.36) және TikTok-ты 8 ай оңтайландыру. Бұрынғы бюджетпен 8 492 конверсия.",
+        c2_h: "Өтінім бағасы $10-нан $1-ға түсті",
+        c2_d: "Аккаунт құрылымын, креативтер мен трекингті толық қайта жинағаннан кейін алғашқы айда CPL 90%-ға төмендеді.",
+        c3_h: "Іздеу, SA360 және видеокампаниялар",
+        c3_d: "Қазақстан нарығында Google Ads, Search Ads 360 және видеоформаттарда ірі бюджеттермен ($30K+/ай) масштабтау.",
+        c4_h: "Қамту және перформанс-лидген",
+        c4_d: "Жиһаз ритейлі үшін Google Ads, DV360 және Meta арналарында қамту және лид жинау кампаниялары.",
+        c5_h: "Брендтік видеокампаниялар",
+        c5_d: "YouTube және Display & Video 360 жүйелерінде жиілік пен қаралым құнын бақылайтын медиялық кампаниялар.",
+        c6_h: "Reels арқылы тұрақты жазылымдар",
+        c6_d: "Медициналық орталық үшін Reels-креативтер мен лид-формалар арқылы күнделікті өтінім ағыны.",
         cm_title: "Center Matrasov · Қазақстан (e-commerce)",
         cm_desc: "Google, Meta және TikTok арналарын 8 ай бойы оңтайландыру. Өтінім ағыны бұрынғы бюджетпен +200%-ға өсті.",
         cm_g: "Google Ads · лид бағасы",
@@ -1189,10 +1411,11 @@
       });
     });
 
-    // Retail video play toggle
-    document.querySelectorAll(".tile").forEach((tile) => {
-      const v = tile.querySelector("video");
-      const play = tile.querySelector(".play");
+    // Campaign video play toggle
+    document.querySelectorAll(".camp-media").forEach((box) => {
+      const v = box.querySelector("video");
+      const play = box.querySelector(".play");
+      if (!v || !play) return;
       const label = play.querySelector("span");
       play.addEventListener("click", () => {
         if (v.paused) {
