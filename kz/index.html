@@ -2,6 +2,9 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NFD63BGW');</script>
+<!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="canonical" href="https://triples.agency/kz/">
   <title>Triple S Казахстан — Реклама, сайты и моушн-креативы</title>
@@ -1123,6 +1126,9 @@
   </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NFD63BGW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
   <div class="utility-bar">
     <div class="wrap utility-inner">
@@ -1909,6 +1915,72 @@
         : "Открываем WhatsApp... Если не открылся: +7 702 467 8599";
       window.open(`https://wa.me/77024678599?text=${msg}`, "_blank", "noopener");
     });
+  </script>
+  <script>
+    (function () {
+      window.dataLayer = window.dataLayer || [];
+      const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"];
+      let utms = {};
+      try {
+        const saved = sessionStorage.getItem("ts_utm");
+        if (saved) utms = JSON.parse(saved) || {};
+      } catch (_) {}
+      const params = new URLSearchParams(location.search);
+      let updated = false;
+      UTM_KEYS.forEach((k) => {
+        const v = params.get(k);
+        if (v !== null && v.trim() !== "") {
+          utms[k] = v.trim();
+          updated = true;
+        }
+      });
+      if (updated) {
+        try {
+          sessionStorage.setItem("ts_utm", JSON.stringify(utms));
+        } catch (_) {}
+      }
+
+      const pushEvent = (event, extra) => {
+        window.dataLayer.push({ event, market: "kz", ...(extra || {}), ...utms });
+      };
+
+      const getCtaLocation = (el) => {
+        const attr = el.getAttribute("data-cta");
+        if (attr) return attr;
+        const sec = el.closest("section[id]");
+        if (sec && sec.id) return sec.id;
+        return (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 60) || "unknown";
+      };
+
+      document.querySelectorAll('a[href*="wa.me"]').forEach((el) => {
+        el.addEventListener("click", () => {
+          pushEvent("wa_click", { cta_location: getCtaLocation(el) });
+        });
+      });
+
+      document.querySelectorAll('a[href^="tel:"]').forEach((el) => {
+        el.addEventListener("click", () => {
+          pushEvent("phone_click", { cta_location: getCtaLocation(el) });
+        });
+      });
+
+      const pricingEl = document.querySelector("#pricing, #packages, .price-list");
+      if (pricingEl && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            pushEvent("pricing_view");
+            io.disconnect();
+          }
+        }, { threshold: 0.3 });
+        io.observe(pricingEl);
+      }
+
+      document.querySelectorAll("form").forEach((form) => {
+        form.addEventListener("submit", () => {
+          pushEvent("generate_lead");
+        });
+      });
+    })();
   </script>
 </body>
 </html>
